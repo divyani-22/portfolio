@@ -42,7 +42,7 @@ export function Header() {
 export function Dock() {
   const path = usePathname();
   const items: [string, string, keyof typeof I][] = [
-    ["/", "Home", "home"], ["/about", "About", "user"], ["/case-study", "Work", "work"], ["/play-ground", "Playground", "play"],
+    ["/", "Home", "home"], ["/about", "About", "user"], ["/case-study", "Work", "work"],
   ];
   const on = (h: string) => (h === "/" ? path === "/" : path.startsWith(h));
   return (

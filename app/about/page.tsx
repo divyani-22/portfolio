@@ -1,5 +1,5 @@
 import { Btn, Tag, Slot, Cta } from "@/components/ui";
-import { experience, toolkit, achievements, certifications, otherProjects, GITHUB, LINKEDIN, EMAIL } from "@/data/content";
+import { experience, toolkit, achievements, certifications, GITHUB, LINKEDIN, EMAIL } from "@/data/content";
 
 export const metadata = { title: "About Divyani Papalkar — AI/ML & Flutter Developer" };
 
@@ -49,18 +49,6 @@ export default function About() {
       <section className="sec"><div className="wrap">
         <h2 className="h2">Learning & <span className="hl">certifications.</span></h2>
         <div className="cert">{certifications.map(([t, s]) => (<div key={t}><strong>{t}</strong><small>{s}</small></div>))}</div>
-      </div></section>
-
-      <section className="sec"><div className="wrap">
-        <h2 className="h2 sm">More things I’ve <span className="hl pink">built.</span></h2>
-        <div className="pgrid three">{otherProjects.map((p) => (
-          <div className="pr" key={p.title}>
-            <h3 style={{ marginTop: 0 }}>{p.title}</h3>
-            <p>{p.text}</p>
-            <div className="sp">{p.tags.map((t) => <span key={t} className="chip">{t}</span>)}</div>
-            <a className="btn small" href={p.link} target="_blank" rel="noreferrer">View project<b>↗</b></a>
-          </div>
-        ))}</div>
       </div></section>
 
       <Cta />

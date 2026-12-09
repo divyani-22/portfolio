@@ -1,4 +1,5 @@
 import { Tag, FolderStack, Cta } from "@/components/ui";
+import { otherProjects } from "@/data/content";
 export const metadata = { title: "Projects — Divyani Papalkar" };
 export default function Work() {
   return (
@@ -12,6 +13,18 @@ export default function Work() {
         <div className="meta"><span>ARCHIVE. END OF SELECTED FILES</span><span>✳ ALL PROJECTS · SELECTED FILES</span><em>2026</em></div>
         <FolderStack />
       </div></section>
+      <section className="sec"><div className="wrap">
+        <h2 className="h2 sm">More things I’ve <span className="hl pink">built.</span></h2>
+        <div className="pgrid three">{otherProjects.map((p) => (
+          <div className="pr" key={p.title}>
+            <h3 style={{ marginTop: 0 }}>{p.title}</h3>
+            <p>{p.text}</p>
+            <div className="sp">{p.tags.map((t) => <span key={t} className="chip">{t}</span>)}</div>
+            <a className="btn small" href={p.link} target="_blank" rel="noreferrer">View project<b>↗</b></a>
+          </div>
+        ))}</div>
+      </div></section>
+
       <Cta />
     </>
   );

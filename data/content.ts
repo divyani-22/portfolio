@@ -230,10 +230,6 @@ export const otherProjects = [
   { title: "ChronoVault", text: "An evidence-vault prototype for women facing online impersonation and deepfakes: hashes media in the browser with SHA-256, keeps a timestamped archive and generates a formal incident report.", tags: ["React", "TypeScript"], link: GITHUB },
 ];
 
-export const playgroundCaptions = [
-  "Curious experiments", "Growing ideas", "A spark of code", "Logic & patterns",
-  "Model thinking", "Small discoveries", "Playing with code", "Keep on building",
-];
 
 export const experience = [
   { n: "01", when: "AUG 2026–NOW", title: "Executive – Flutter / GDGC PCCoE", text: "Part-time Flutter Executive at GDGC PCCoE since August 2026. Contributing to coding initiatives and technical events with the Flutter team, while supporting event management and the campus developer community." },
