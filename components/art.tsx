@@ -175,8 +175,8 @@ const arts: Record<number, (c: { a: string; b: string }) => React.ReactNode> = {
 const palette = [
   { bg: "var(--soft)", a: "var(--lime)", b: "var(--blue)" },
   { bg: "var(--blue)", a: "var(--lime)", b: "var(--soft)" },
-  { bg: "var(--lime)", a: "var(--blue)", b: "var(--pink)" },
-  { bg: "var(--pink)", a: "var(--lime)", b: "var(--blue)" },
+  { bg: "var(--lime)", a: "var(--blue)", b: "var(--soft)" },
+  { bg: "var(--soft)", a: "var(--blue)", b: "var(--lime)" },
   { bg: "var(--blue)", a: "var(--lime)", b: "var(--soft)" },
   { bg: "var(--lime)", a: "var(--soft)", b: "var(--blue)" },
   { bg: "var(--soft)", a: "var(--blue)", b: "var(--lime)" },
@@ -189,7 +189,7 @@ export function ProjectMock({ i }: { i: number }) {
       <svg viewBox="0 0 420 270" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" aria-hidden>
         <g className="mock-in">{arts[i % 7]({ a: p.a, b: p.b })}</g>
       </svg>
-      <Spark4 size={34} fill="#fffbf5" cls="mock-spark" style={{ position: "absolute", left: 22, bottom: 22 }} />
+      <Spark4 size={34} fill="var(--pink)" cls="mock-spark" style={{ position: "absolute", left: 22, bottom: 22 }} />
     </div>
   );
 }
