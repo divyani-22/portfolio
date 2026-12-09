@@ -223,11 +223,11 @@ export const projects: Project[] = [
 ];
 
 export const otherProjects = [
-  { title: "Fake News Detector", text: "Classifies Indian news headlines as real or fake with 94.9% accuracy, trained on 56,714 IFND headlines using TF-IDF and Logistic Regression, deployed with Flask.", tags: ["TF-IDF", "Flask"] },
-  { title: "Interactive Area Lab", text: "A virtual maths lab visualising area between curves with the Desmos API, dynamic graphing and step-by-step solutions.", tags: ["Desmos API"] },
-  { title: "Tech4Food", text: "An EfficientNet-B0 freshness model plus OCR scanning of food labels for allergens.", tags: ["EfficientNet", "OCR"] },
-  { title: "VoltCap", text: "EV charging demand forecaster: a Random Forest predicts next-hour load with an 80% confidence interval, and a greedy Earliest-Deadline-First scheduler keeps charging under the transformer cap. Streamlit dashboard.", tags: ["Random Forest", "Streamlit"] },
-  { title: "ChronoVault", text: "An evidence-vault prototype for women facing online impersonation and deepfakes: hashes media in the browser with SHA-256, keeps a timestamped archive and generates a formal incident report.", tags: ["React", "TypeScript"] },
+  { title: "Fake News Detector", text: "Classifies Indian news headlines as real or fake with 94.9% accuracy, trained on 56,714 IFND headlines using TF-IDF and Logistic Regression, deployed with Flask.", tags: ["TF-IDF", "Flask"], link: GITHUB },
+  { title: "Interactive Area Lab", text: "A virtual maths lab visualising area between curves with the Desmos API, dynamic graphing and step-by-step solutions.", tags: ["Desmos API"], link: GITHUB },
+  { title: "Tech4Food", text: "An EfficientNet-B0 freshness model plus OCR scanning of food labels for allergens.", tags: ["EfficientNet", "OCR"], link: "https://github.com/divyani-22/food" },
+  { title: "VoltCap", text: "EV charging demand forecaster: a Random Forest predicts next-hour load with an 80% confidence interval, and a greedy Earliest-Deadline-First scheduler keeps charging under the transformer cap. Streamlit dashboard.", tags: ["Random Forest", "Streamlit"], link: GITHUB },
+  { title: "ChronoVault", text: "An evidence-vault prototype for women facing online impersonation and deepfakes: hashes media in the browser with SHA-256, keeps a timestamped archive and generates a formal incident report.", tags: ["React", "TypeScript"], link: GITHUB },
 ];
 
 export const playgroundCaptions = [
@@ -239,7 +239,6 @@ export const experience = [
   { n: "01", when: "AUG 2026–NOW", title: "Executive – Flutter / GDGC PCCoE", text: "Part-time Flutter Executive at GDGC PCCoE since August 2026. Contributing to coding initiatives and technical events with the Flutter team, while supporting event management and the campus developer community." },
   { n: "02", when: "JUL 2026–NOW", title: "Affiliate – Event Management / IRC", text: "Part-time Affiliate in the International Relations Cell at PCCoE since July 2026. Helping plan and coordinate events and international outreach, with a focus on teamwork, communication and practical event management." },
   { n: "03", when: "APR 2026–NOW", title: "Open Source Contributor / GSSoC 2026", text: "Contributing to GirlScript Summer of Code 2026 since April 2026. Learning through open-source collaboration and hands-on development, alongside building AI products and strengthening my programming fundamentals." },
-  { n: "04", when: "2025–PRESENT", title: "B.Tech CS (AI & ML) / PCCoE, Pune", text: "Second-year student at Pimpri Chinchwad College of Engineering, Pune, with a CGPA of 8.10. Hacker House Goa 2026 finalist (top 2.5%), Synapse 1.0 winner and 200+ LeetCode problems solved." },
 ];
 
 export const achievements = [
@@ -251,7 +250,6 @@ export const achievements = [
   { title: "Eco Vision, CiESA PCCoE — 2nd Place", text: "Presented GreenYuva, a campus climate-action app." },
   { title: "Open Source — GSSoC 2026", text: "Selected from 35,000+ applicants." },
   { title: "Competitive Programming", text: "200+ problems solved on LeetCode." },
-  { title: "Memberships", text: "IEEE Computer Society and IEEE Computational Intelligence Society (since Oct 2026)." },
 ];
 
 export const certifications = [
@@ -270,10 +268,18 @@ export const principles = [
 ];
 
 export const toolkit = [
-  ["AI / ML", "Scikit-Learn · NLP · Logistic Regression"],
-  ["App & Web", "Flutter · React · Next.js · Node.js"],
-  ["Data & Tools", "Pandas · NumPy · Git · GitHub"],
-  ["AI & APIs", "Gemini · Prompt Engineering · LLMs"],
+  ["Languages", "Python · C++ · JavaScript · TypeScript · Dart"],
+  ["AI / ML", "Scikit-Learn · TF-IDF · Logistic Regression · EfficientNet"],
+  ["Deep learning", "TensorFlow · ResNet18 · MediaPipe · OpenCV"],
+  ["LLMs & APIs", "Gemini · Prompt engineering · NLP · RAG basics"],
+  ["Mobile", "Flutter · Dart · FlutterFlow · Firebase"],
+  ["Front-end", "React · Next.js · Tailwind CSS · HTML · CSS"],
+  ["Back-end", "Flask · FastAPI · Node.js · REST APIs"],
+  ["Data", "Pandas · NumPy · Matplotlib · Streamlit"],
+  ["Databases", "Firebase · Supabase · SQLite · MongoDB"],
+  ["Ship & deploy", "Git · GitHub · Vercel · Render · Netlify"],
+  ["Foundations", "DSA · OOP · DBMS · Operating systems"],
+  ["Ways of working", "Hackathons · Open source · Agile teams"],
 ];
 
 export const expertise = [

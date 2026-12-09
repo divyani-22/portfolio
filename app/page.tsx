@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import Journey from "@/components/Journey";
+import AboutBand from "@/components/AboutBand";
 import { Avatar, Burst4, StarPlus, Spark4, Ticks, Loop, Swoosh, Torn } from "@/components/art";
 import AboutDesignStudio from "@/components/AboutDesignStudio";
 import { Btn, Tag, Reveal, RoleChip, MergeWords, FolderStack, Cta } from "@/components/ui";
@@ -79,6 +80,8 @@ export default function Home() {
           <div className="center" style={{ marginTop: 50 }}><Btn href="/contact">Let's work together</Btn></div>
         </div>
       </section>
+
+      <section className="sec"><div className="wrap"><AboutBand /></div></section>
 
       <Cta />
     </>
