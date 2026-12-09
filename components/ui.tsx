@@ -212,6 +212,7 @@ export function ProjectArt({ i, title, src }: { i: number; title: string; src?: 
 }
 export function FolderStack({ limit }: { limit?: number }) {
   const list = projects.slice(0, limit ?? projects.length);
+  const step = list.length > 1 ? Math.min(15, 80 / (list.length - 1)) : 0;
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const root = ref.current; if (!root) return;
@@ -225,7 +226,7 @@ export function FolderStack({ limit }: { limit?: number }) {
       {list.map((p, i) => (
         <div className="fcard" key={p.slug} style={{ top: 96 + i * 8, zIndex: i + 1 }}>
           <div className="fslide">
-            <span className="ftab" style={{ background: tabColors[i], marginLeft: `${(i % 3) * 18}%` }}><i>▣</i>PROJECT {p.n}</span>
+            <span className="ftab" style={{ background: tabColors[i], marginLeft: `${i * step}%` }}><i>▣</i>PROJECT {p.n}</span>
             <div className="fbody" style={{ background: tabColors[i] }}>
               <div className="finfo">
                 <div className="y">YEAR {p.year}</div>

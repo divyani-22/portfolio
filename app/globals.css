@@ -202,7 +202,7 @@ h1, h2, h3, p { margin: 0; }
 .fcard.in { opacity: 1; transform: none; }
 .fslide { width: 100%; }
 .ftab {
-  display: inline-flex; align-items: center; gap: 10px; padding: 14px 44px; font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.04em;
+  display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.04em;
   border: 2px solid var(--ink); border-bottom: 0; border-radius: 26px 26px 0 0; color: var(--ink); position: relative; top: 2px; margin-left: var(--tabx, 0);
 }
 .ftab i { width: 30px; height: 30px; background: var(--ink); color: var(--cream); border-radius: 8px; display: grid; place-items: center; font-style: normal; font-size: 14px; }
@@ -218,7 +218,7 @@ h1, h2, h3, p { margin: 0; }
 .finfo .chips { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 12px; }
 .fimg { border: 2px solid var(--ink); border-radius: 18px; overflow: hidden; position: relative; background: var(--ink); min-height: 360px; }
 .fimg .mock { position: absolute; inset: 0; }
-.fimg .art { position: absolute; right: 14px; top: 14px; z-index: 2; background: var(--ink); color: var(--cream); font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 8px 12px; border: 1px solid rgba(255,255,255,0.7); border-radius: 6px; }
+.fimg .art { position: absolute; right: 14px; bottom: 14px; z-index: 2; background: var(--ink); color: var(--cream); font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 8px 12px; border: 1px solid rgba(255,255,255,0.7); border-radius: 6px; }
 
 /* ---------- expertise ---------- */
 .exp-head { display: flex; justify-content: space-between; gap: 30px; align-items: flex-end; }

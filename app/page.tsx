@@ -61,7 +61,7 @@ export default function Home() {
           <div className="watermark">WORK</div>
           <Tag>SELECTED WORK</Tag>
           <h2 className="h2">Code that makes <span className="hl">a difference.</span></h2>
-          <FolderStack limit={4} />
+          <FolderStack limit={6} />
           <div className="center"><Btn href="/case-study" onDark>View all projects</Btn></div>
         </div>
       </section>
