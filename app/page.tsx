@@ -1,7 +1,8 @@
 import fs from "fs";
 import path from "path";
+import Journey from "@/components/Journey";
 import Process from "@/components/Process";
-import { Avatar, Burst4, StarPlus, Spark4, Ticks, Loop, Swoosh, Torn, ExpertiseArt } from "@/components/art";
+import { Avatar, Burst4, StarPlus, Spark4, Ticks, Loop, Swoosh, Torn } from "@/components/art";
 import AboutDesignStudio from "@/components/AboutDesignStudio";
 import { Btn, Tag, Reveal, RoleChip, MergeWords, FolderStack, Faq, Cta } from "@/components/ui";
 import { roles, expertise, process as steps } from "@/data/content";
@@ -75,23 +76,7 @@ export default function Home() {
             </div>
             <p>ML: Scikit-Learn, TF-IDF, Logistic Regression, MediaPipe and Gemini. I connect models, APIs and cross-platform apps.</p>
           </div>
-          <div className="exp-list">
-            {expertise.map((e) => (
-              <Reveal key={e.n}>
-                <div className="exp-row">
-                  <div className={`exp-card bg-${e.color === "pink" && e.n === "04" ? "hotpink" : e.color}`}>
-                    <ExpertiseArt i={Number(e.n) - 1} />
-                  </div>
-                  <div className="exp-body">
-                    <span className="numpill"><b>{e.n}</b>{e.step}</span>
-                    <h3>{e.title}</h3>
-                    <div className="bubble">{e.text}</div>
-                    <div className="mono-bar">{e.tags}</div>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <Journey items={expertise} />
           <div className="center" style={{ marginTop: 50 }}><Btn href="/contact">Let's work together</Btn></div>
         </div>
       </section>
