@@ -215,35 +215,15 @@ export function FolderStack({ limit }: { limit?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const root = ref.current; if (!root) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cards = Array.from(root.querySelectorAll<HTMLElement>(".fcard"));
-    let raf = 0;
-    const update = () => {
-      const vh = window.innerHeight;
-      cards.forEach((c, i) => {
-        const body = c.querySelector<HTMLElement>(".fslide"); if (!body) return;
-        const next = cards[i + 1];
-        let k = 0;
-        if (next) {
-          const t = next.getBoundingClientRect().top;
-          const rest = 96 + (i + 1) * 12;
-          k = Math.min(1, Math.max(0, 1 - (t - rest) / (vh * 0.75)));
-        }
-        body.style.transform = `scale(${1 - 0.05 * k}) translateY(${-10 * k}px)`;
-        body.style.filter = `brightness(${1 - 0.22 * k})`;
-      });
-    };
-    const on = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); };
-    update();
-    window.addEventListener("scroll", on, { passive: true }); window.addEventListener("resize", on);
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.08 });
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.05 });
     cards.forEach((c) => io.observe(c));
-    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); io.disconnect(); cancelAnimationFrame(raf); };
+    return () => io.disconnect();
   }, []);
   return (
     <div className="stack" ref={ref}>
       {list.map((p, i) => (
-        <div className="fcard" key={p.slug} style={{ top: 96 + i * 12, zIndex: i + 1 }}>
+        <div className="fcard" key={p.slug} style={{ top: 96 + i * 8, zIndex: i + 1 }}>
           <div className="fslide">
             <span className="ftab" style={{ background: tabColors[i], marginLeft: `${(i % 3) * 18}%` }}><i>▣</i>PROJECT {p.n}</span>
             <div className="fbody" style={{ background: tabColors[i] }}>
