@@ -1,11 +1,10 @@
 import fs from "fs";
 import path from "path";
 import Journey from "@/components/Journey";
-import Process from "@/components/Process";
 import { Avatar, Burst4, StarPlus, Spark4, Ticks, Loop, Swoosh, Torn } from "@/components/art";
 import AboutDesignStudio from "@/components/AboutDesignStudio";
-import { Btn, Tag, Reveal, RoleChip, MergeWords, FolderStack, Faq, Cta } from "@/components/ui";
-import { roles, expertise, process as steps } from "@/data/content";
+import { Btn, Tag, Reveal, RoleChip, MergeWords, FolderStack, Cta } from "@/components/ui";
+import { roles, expertise } from "@/data/content";
 
 export default function Home() {
   const hasHero = fs.existsSync(path.join(process.cwd(), "public/images/hero.jpg"));
@@ -81,19 +80,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PROCESS */}
-      <section className="sec">
-        <div className="wrap">
-          <Tag>BUILD PROCESS</Tag>
-          <h2 className="h2" style={{ margin: "22px 0 14px" }}>Good work starts with a <span className="hl pink">plan.</span></h2>
-          <p className="lede" style={{ maxWidth: 520 }}>From understanding the problem to shipping the details, here’s how I turn an idea into something useful.</p>
-          <div className="proc-bar"><span>✳ BUILD WORKFLOW</span><span className="p">FROM IDEA TO LAUNCH</span><span className="mono">01—04</span></div>
-          <Process steps={steps as any} />
-          <p className="note mono">Try the illustrations — each stage has a small interaction</p>
-        </div>
-      </section>
-
-      <Faq />
       <Cta />
     </>
   );
