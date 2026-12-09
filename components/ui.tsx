@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, ReactNode } from "react";
 import { person, faqs, EMAIL, GITHUB, LINKEDIN, projects, nextSteps } from "@/data/content";
+import { ProjectMock } from "./art";
 
 /* ---------- small svgs ---------- */
 export const Burst = ({ size = 70, fill = "var(--lime)", style }: { size?: number; fill?: string; style?: React.CSSProperties }) => (
@@ -205,16 +206,16 @@ export function Cta() {
 
 /* ---------- project folder stack (sticky) ---------- */
 const tabColors = ["var(--soft)", "var(--blue)", "var(--lime)", "var(--soft)", "var(--blue)", "var(--lime)", "var(--soft)"];
-export function ProjectArt({ i, title }: { i: number; title: string }) {
-  const bg = ["var(--soft)", "var(--blue)", "var(--lime)", "var(--pink)", "var(--blue)", "var(--lime)", "var(--soft)"][i % 7];
-  return <Slot label={`${title} — project image`} big={title.slice(0, 2).toUpperCase()} bg={bg} />;
+export function ProjectArt({ i, title, src }: { i: number; title: string; src?: string }) {
+  if (src) return <Slot src={src} label={title} />;
+  return <ProjectMock i={i} />;
 }
 export function FolderStack({ limit }: { limit?: number }) {
   const list = projects.slice(0, limit ?? projects.length);
   return (
     <div className="stack">
       {list.map((p, i) => (
-        <div className="fcard" key={p.slug} style={{ top: 80 + i * 14 }}>
+        <div className="fcard" key={p.slug} style={{ top: 80 + i * 14, zIndex: i + 1 }}>
           <span className="ftab" style={{ background: tabColors[i], marginLeft: `${(i % 3) * 18}%` }}><i>▣</i>PROJECT {p.n}</span>
           <div className="fbody" style={{ background: tabColors[i] }}>
             <div className="finfo">
@@ -225,7 +226,7 @@ export function FolderStack({ limit }: { limit?: number }) {
               <div className="chips">{p.chips.map((c, j) => <span key={c} className={`chip${j ? " lime" : ""}`}>{c}</span>)}</div>
               <div><Btn href={`/case-study/${p.slug}`} dark>View project</Btn></div>
             </div>
-            <div className="fimg"><span className="art">✳ ARTWORK</span><ProjectArt i={i} title={p.title} /></div>
+            <div className="fimg"><span className="art">✳ {p.title.toUpperCase()}</span><ProjectArt i={i} title={p.title} /></div>
           </div>
         </div>
       ))}

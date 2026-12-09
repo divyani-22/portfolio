@@ -1,18 +1,13 @@
-import Link from "next/link";
+import fs from "fs";
+import path from "path";
+import Process from "@/components/Process";
+import { Avatar, Burst4, StarPlus, Spark4, Ticks, Loop, Swoosh, Torn, ExpertiseArt } from "@/components/art";
 import AboutDesignStudio from "@/components/AboutDesignStudio";
-import { Btn, Tag, Reveal, Slot, RoleChip, MergeWords, FolderStack, Faq, Cta, Burst, Spark } from "@/components/ui";
-import { roles, expertise, process } from "@/data/content";
-
-const Ill = ({ k }: { k: string }) => (
-  <svg viewBox="0 0 140 110" fill="none" stroke="#0f0f0f" strokeWidth="3" strokeLinejoin="round">
-    {k === "DISCOVER" && <><rect x="14" y="14" width="46" height="40" fill="#fffbf5" /><rect x="70" y="30" width="46" height="40" fill="#ddf35b" /><rect x="34" y="58" width="46" height="40" fill="#ffc9e2" /></>}
-    {k === "DEVELOP" && <><rect x="20" y="16" width="100" height="78" rx="8" fill="#fffbf5" /><path d="M48 44l-14 12 14 12M92 44l14 12-14 12M76 38l-12 36" /></>}
-    {k === "VALIDATE" && <><circle cx="70" cy="55" r="38" fill="#fffbf5" /><path d="M50 56l14 14 28-30" strokeWidth="6" /></>}
-    {k === "DELIVER" && <><path d="M70 12c22 14 28 40 14 70H56C42 52 48 26 70 12z" fill="#fffbf5" /><circle cx="70" cy="44" r="9" fill="#ff4d9d" /></>}
-  </svg>
-);
+import { Btn, Tag, Reveal, RoleChip, MergeWords, FolderStack, Faq, Cta } from "@/components/ui";
+import { roles, expertise, process as steps } from "@/data/content";
 
 export default function Home() {
+  const hasHero = fs.existsSync(path.join(process.cwd(), "public/images/hero.jpg"));
   return (
     <>
       {/* HERO */}
@@ -29,10 +24,15 @@ export default function Home() {
           <div className="arch-wrap">
             <div className="arch-bg" />
             <div className="arch-pink" />
-            <div className="arch-main"><Slot label="YOUR PHOTO HERE" big="D" bg="var(--orange)" /></div>
-            <Burst size={78} fill="var(--lime)" style={{ position: "absolute", left: "-2%", top: "6%", zIndex: 3 }} />
-            <Burst size={52} fill="#7ed957" style={{ position: "absolute", right: "2%", top: "26%", zIndex: 3 }} />
-            <Spark size={60} style={{ position: "absolute", right: "-1%", bottom: "26%", zIndex: 3 }} />
+            <Torn fill="#fff" cls="f-torn" style={{ position: "absolute", left: "-6%", top: "34%", zIndex: 1, opacity: 0.9 }} />
+            <div className="arch-main">{hasHero ? <img className="slot" src="/images/hero.jpg" alt="Divyani Papalkar" /> : <Avatar />}</div>
+            <Loop cls="f-loop" style={{ position: "absolute", left: "-8%", top: "38%", zIndex: 4 }} />
+            <Ticks cls="f-ticks" style={{ position: "absolute", left: "42%", top: "-4%", zIndex: 3 }} />
+            <Swoosh cls="f-swoosh" style={{ position: "absolute", right: "-14%", bottom: "8%", width: "75%", zIndex: 4 }} />
+            <Burst4 cls="f-a" size={86} fill="var(--lime)" style={{ position: "absolute", left: "-3%", top: "4%", zIndex: 5 }} />
+            <Burst4 cls="f-b" size={64} fill="#7ed957" style={{ position: "absolute", right: "-2%", top: "2%", zIndex: 5 }} />
+            <StarPlus cls="f-c" size={78} style={{ position: "absolute", right: "-4%", top: "30%", zIndex: 5 }} />
+            <Spark4 cls="f-d" size={44} fill="var(--lime)" style={{ position: "absolute", right: "2%", bottom: "30%", zIndex: 5 }} />
             <div className="nameplate"><div>Divyani Papalkar</div><span>AI/ML · FLUTTER ↗</span></div>
           </div>
         </div>
@@ -80,7 +80,7 @@ export default function Home() {
               <Reveal key={e.n}>
                 <div className="exp-row">
                   <div className={`exp-card bg-${e.color === "pink" && e.n === "04" ? "hotpink" : e.color}`}>
-                    <Slot label={e.title} big={e.n} bg="transparent" />
+                    <ExpertiseArt i={Number(e.n) - 1} />
                   </div>
                   <div className="exp-body">
                     <span className="numpill"><b>{e.n}</b>{e.step}</span>
@@ -103,18 +103,7 @@ export default function Home() {
           <h2 className="h2" style={{ margin: "22px 0 14px" }}>Good work starts with a <span className="hl pink">plan.</span></h2>
           <p className="lede" style={{ maxWidth: 520 }}>From understanding the problem to shipping the details, here’s how I turn an idea into something useful.</p>
           <div className="proc-bar"><span>✳ BUILD WORKFLOW</span><span className="p">FROM IDEA TO LAUNCH</span><span className="mono">01—04</span></div>
-          <div className="proc">
-            {process.map((s) => (
-              <div key={s.n} className={`pcard bg-${s.color}${s.color === "purple" ? " purple" : ""}`}>
-                <div className="lbl">{s.n} / {s.step}</div>
-                <div className="ill"><Ill k={s.step} /></div>
-                <span className="cb">{s.chip}</span>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-                <div className="tg">{s.tags.map((t) => <span key={t}>{t}</span>)}</div>
-              </div>
-            ))}
-          </div>
+          <Process steps={steps as any} />
           <p className="note mono">Try the illustrations — each stage has a small interaction</p>
         </div>
       </section>
