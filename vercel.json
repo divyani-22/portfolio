@@ -1,3 +1,8 @@
 {
-  "framework": "nextjs"
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "https://thriving-patterns-876913.framer.app/$1"
+    }
+  ]
 }
