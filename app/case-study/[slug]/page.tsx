@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects, GITHUB, LINKEDIN } from "@/data/content";
-import { Btn, Tag, Slot, Cta, Social } from "@/components/ui";
+import { Btn, Tag, Cta, Social } from "@/components/ui";
+import Stagger from "@/components/Stagger";
+import { ProjectMock, ExpertiseArt } from "@/components/art";
 
 export function generateStaticParams() { return projects.map((p) => ({ slug: p.slug })); }
 export function generateMetadata({ params }: { params: { slug: string } }) {
@@ -12,6 +14,7 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
 export default function Detail({ params }: { params: { slug: string } }) {
   const p = projects.find((x) => x.slug === params.slug);
   if (!p) notFound();
+  const idx = projects.findIndex((x) => x.slug === params.slug);
   const more = projects.filter((x) => x.slug !== p.slug).slice(0, 3);
   return (
     <>
@@ -29,8 +32,8 @@ export default function Detail({ params }: { params: { slug: string } }) {
           <div><small>TYPE</small><strong>{p.type}</strong></div>
           <div><small>YEAR</small><strong>{p.year}</strong></div>
         </div>
-        <div className="cover"><Slot label={`${p.title} — cover image`} big={p.title.slice(0, 2).toUpperCase()} bg="var(--soft)" /></div>
-        <div className="kpis">{p.stats.map(([a, b]) => (<div className="kpi" key={b}><strong>{a}</strong>{b}</div>))}</div>
+        <div className="cover"><ProjectMock i={idx} /></div>
+        <Stagger className="kpis">{p.stats.map(([a, b]) => (<div className="kpi" key={b}><strong>{a}</strong>{b}</div>))}</Stagger>
         <p className="mono" style={{ fontSize: 11, marginBottom: 8 }}>FIND ME ONLINE</p>
         <Social />
 
@@ -38,11 +41,11 @@ export default function Detail({ params }: { params: { slug: string } }) {
         <div className="story">
           <div><h3>The challenge</h3><p>{p.challenge}</p></div>
           <div><h3>The approach</h3>
-            <div className="appr">{p.approach.map(([t, d]) => (<div key={t}><strong>{t}</strong>{d}</div>))}</div></div>
+            <Stagger className="appr">{p.approach.map(([t, d]) => (<div key={t}><strong>{t}</strong>{d}</div>))}</Stagger></div>
         </div>
         <div className="story"><div><h3>The result</h3></div><p>{p.result}</p></div>
         <div className="id3">
-          {[0, 1, 2].map((i) => (<div className="cover" style={{ aspectRatio: "4/3", boxShadow: "4px 4px 0 var(--ink)" }} key={i}><Slot label={`${p.title} — screenshot ${i + 1}`} bg={["var(--blue)", "var(--lime)", "var(--soft)"][i]} /></div>))}
+          {[0, 1, 2].map((i) => (<div className="cover shot" style={{ aspectRatio: "4/3", boxShadow: "4px 4px 0 var(--ink)", background: ["var(--blue)", "var(--lime)", "var(--soft)"][i] }} key={i}><ExpertiseArt i={(idx + i) % 4} /></div>))}
         </div>
 
         <p className="eyebrow" style={{ marginTop: 60 }}>✳ PROJECT TOOLKIT</p>
