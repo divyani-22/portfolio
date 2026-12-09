@@ -1,0 +1,18 @@
+import { Tag, FolderStack, Cta } from "@/components/ui";
+export const metadata = { title: "Projects — Divyani Papalkar" };
+export default function Work() {
+  return (
+    <>
+      <section className="page-head"><div className="wrap">
+        <Tag>SELECTED WORK</Tag>
+        <h1 className="h1">Made with curiosity.</h1>
+        <p className="lede">Seven AI and app projects solving problems in healthcare, climate, agritech, fintech and workplace feedback.</p>
+      </div></section>
+      <section className="work" style={{ borderRadius: 56 }}><div className="wrap">
+        <div className="meta"><span>ARCHIVE. END OF SELECTED FILES</span><span>✳ ALL PROJECTS · SELECTED FILES</span><em>2026</em></div>
+        <FolderStack />
+      </div></section>
+      <Cta />
+    </>
+  );
+}
