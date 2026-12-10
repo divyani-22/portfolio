@@ -279,10 +279,10 @@ export const toolkit = [
 ];
 
 export const expertise = [
-  { n: "01", step: "DISCOVER", title: "Machine learning", text: "Turn real-world data into useful predictions.", tags: "Python · Scikit-Learn · Pandas", color: "pink" },
-  { n: "02", step: "DEVELOP", title: "Flutter apps", text: "Cross-platform apps that bring useful features to Android and iOS.", tags: "Dart · Flutter · Firebase", color: "lime" },
-  { n: "03", step: "INTEGRATE", title: "AI integration", text: "Connect language models, voice and search to make AI useful in real life.", tags: "Gemini · NLP · FastAPI", color: "blue" },
-  { n: "04", step: "BUILD", title: "Full-stack web", text: "Build reliable web apps, REST backends and data flows ready to deploy.", tags: "React · Next.js · Flask", color: "pink" },
+  { n: "01", step: "2025 — START", title: "PCCoE, Pune", text: "Began B.Tech in Computer Science (AI & ML) at Pimpri Chinchwad College of Engineering, and started building projects from the first year.", tags: "DSA · Python · AI & ML fundamentals", color: "pink", art: 0 },
+  { n: "02", step: "APR 2026", title: "GSSoC 2026 contributor", text: "Selected as an open-source contributor for GirlScript Summer of Code 2026, from more than 35,000 applicants.", tags: "Open source · Git & GitHub · Code review", color: "lime", art: 2 },
+  { n: "03", step: "JUL 2026", title: "Event Management Executive, IR Cell", text: "Joined the PCCoE International Relations Cell, planning and running campus events and international outreach.", tags: "Event management · Outreach · Teamwork", color: "blue", art: 3 },
+  { n: "04", step: "AUG 2026", title: "Flutter Executive, GDGC PCCoE", text: "Flutter Executive at the Google Developer Groups on Campus chapter, leading Flutter sessions and technical events for the developer community.", tags: "Flutter · Dart · Workshops", color: "pink", art: 1 },
 ];
 
 export const process = [

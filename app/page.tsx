@@ -66,15 +66,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* EXPERTISE */}
+      {/* JOURNEY */}
       <section className="sec">
         <div className="wrap">
           <div className="exp-head">
             <div>
-              <Tag>EXPERTISE</Tag>
-              <h2 className="h2" style={{ marginTop: 22 }}>Ideas into <span className="hl pink">working apps.</span></h2>
+              <Tag>MY JOURNEY</Tag>
+              <h2 className="h2" style={{ marginTop: 22 }}>How I got <span className="hl pink">here so far.</span></h2>
             </div>
-            <p>ML: Scikit-Learn, TF-IDF, Logistic Regression, MediaPipe and Gemini. I connect models, APIs and cross-platform apps.</p>
+            <p>From first-year student to open-source contributor and campus community roles — each step added a new way to build and ship.</p>
           </div>
           <Journey items={expertise} />
           <div className="center" style={{ marginTop: 50 }}><Btn href="/contact">Let's work together</Btn></div>
