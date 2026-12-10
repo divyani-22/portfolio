@@ -200,7 +200,6 @@ export const otherProjects = [
   { title: "CryptPilot", text: "An AI \u00d7 crypto app that scores how risky a wallet is before you send funds \u2014 TigerGraph risk queries, voice input and EAS attestations. Hacker House Goa 2026 finalist (247 builders from 10,000+). I owned the backend live-run work.", tags: ["TigerGraph", "EAS"], link: GITHUB },
   { title: "Fake News Detector", text: "Classifies Indian news headlines as real or fake with 94.9% accuracy, trained on 56,714 IFND headlines using TF-IDF and Logistic Regression, deployed with Flask.", tags: ["TF-IDF", "Flask"], link: GITHUB },
   { title: "Interactive Area Lab", text: "A virtual maths lab visualising area between curves with the Desmos API, dynamic graphing and step-by-step solutions.", tags: ["Desmos API"], link: GITHUB },
-  { title: "Tech4Food", text: "An EfficientNet-B0 freshness model plus OCR scanning of food labels for allergens.", tags: ["EfficientNet", "OCR"], link: "https://github.com/divyani-22/food" },
   { title: "VoltCap", text: "EV charging demand forecaster: a Random Forest predicts next-hour load with an 80% confidence interval, and a greedy Earliest-Deadline-First scheduler keeps charging under the transformer cap. Streamlit dashboard.", tags: ["Random Forest", "Streamlit"], link: GITHUB },
   { title: "ChronoVault", text: "An evidence-vault prototype for women facing online impersonation and deepfakes: hashes media in the browser with SHA-256, keeps a timestamped archive and generates a formal incident report.", tags: ["React", "TypeScript"], link: GITHUB },
 ];
