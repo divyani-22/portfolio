@@ -387,7 +387,7 @@ h1, h2, h3, p { margin: 0; }
 
 .nf { min-height: 70vh; display: grid; place-items: center; text-align: center; }
 .nf .h1 { font-size: clamp(110px, 22vw, 280px); }
-.foot-space { height: 104px; }
+.foot-space { height: 30px; }
 
 @media (max-width: 900px) {
   .hero-grid, .faq-grid, .cta, .contact-grid, .story { grid-template-columns: 1fr; }
@@ -625,6 +625,7 @@ button.pcard.purple { color: var(--cream); }
 .crow:hover .ca { transform: rotate(45deg) scale(1.08); }
 .cta-s1 { animation: floaty 5s ease-in-out infinite; } .cta-s2 { animation: spin-slow 12s linear infinite; } .cta-s3 { animation: drift 7s ease-in-out infinite; }
 .marq { background: var(--ink); overflow: hidden; }
+.dock { bottom: 10px; }
 .marq > div { display: flex; width: max-content; animation: marquee 26s linear infinite; }
 .marq span { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .14em; padding: 18px 0; white-space: nowrap; color: var(--lime); }
 @media (max-width: 900px) {
