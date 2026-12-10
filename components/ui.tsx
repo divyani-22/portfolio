@@ -131,12 +131,29 @@ export function MergeWords() {
   }, []);
   return (
     <div className="merge" ref={ref}>
-      <div className="merge-top mono"><span>BUILD PROCESS</span><span>CONNECT</span></div>
+      <Burst4 cls="mg-a" size={64} fill="var(--lime)" style={{ position: "absolute", left: "3%", bottom: 54 }} />
+      <StarPlus cls="mg-b" size={52} fill="var(--pink)" style={{ position: "absolute", left: "7%", top: 96 }} />
+      <Spark4 cls="mg-c" size={30} fill="var(--ink)" style={{ position: "absolute", right: "9%", top: 86 }} />
+      <div className="merge-top mono"><span>✳ BUILD PROCESS</span><span>CONNECT ✳</span></div>
       <div className="merge-words" style={{ ["--gap" as any]: `${60 - k * 50}px`, ["--xo" as any]: 1 - k }}>
-        <span>develop</span><span className="x">×</span><span>engineer</span>
+        <span className="w1">develop</span>
+        <span className="x" style={{ transform: `rotate(${k * 180}deg)` }}>✳</span>
+        <span className="w2">engineer</span>
       </div>
-      <p className="merge-sub">Practical AI. Useful code.</p>
-      <div className="stages"><span>IDEATE</span><i /><span>CONNECT</span><i /><span>BUILD</span></div>
+      <div className="merge-rule"><i style={{ width: `${18 + k * 64}%` }} /></div>
+      <p className="merge-sub">Practical AI. <span className="hl">Useful code.</span></p>
+      <div className="stages">
+        {["IDEATE", "CONNECT", "BUILD"].map((t, i) => (
+          <span key={t} className={`stg s${i}${k > (i + 1) / 4 ? " on" : ""}`}>{t}</span>
+        ))}
+      </div>
+      <div className="seal" style={{ ["--spin" as any]: k }}>
+        <svg viewBox="0 0 200 200" aria-hidden>
+          <defs><path id="sealpath" d="M100 100m-72 0a72 72 0 1 1 144 0a72 72 0 1 1-144 0" /></defs>
+          <text><textPath href="#sealpath">AI / ML ✳ FLUTTER ✳ OPEN SOURCE ✳ FULL-STACK ✳ </textPath></text>
+        </svg>
+        <b>✳</b>
+      </div>
     </div>
   );
 }
