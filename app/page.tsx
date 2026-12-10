@@ -52,7 +52,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec" style={{ paddingTop: 0 }}><div className="wrap"><MergeWords /></div></section>
+      <MergeWords />
 
       {/* SELECTED WORK */}
       <section className="work">
