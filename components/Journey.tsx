@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ExpertiseArt } from "./art";
+import { JourneyArt } from "./art";
 
 type Item = { n: string; step: string; title: string; text: string; tags: string; color: string; art: number };
 const D = "M140 0 L140 125 C140 250 860 250 860 375 S140 500 140 625 S860 750 860 875 L860 1000";
@@ -56,7 +56,7 @@ export default function Journey({ items }: { items: Item[] }) {
         {items.map((e, i) => (
           <div key={e.n} data-stop={i} className={`jr-stop ${i % 2 ? "left" : "right"}${seen[i] ? " in" : ""}`}>
             <article className="jr-art">
-              <div className={`jr-sticker bg-${e.color === "pink" && e.n === "04" ? "hotpink" : e.color}`}><ExpertiseArt i={e.art} /></div>
+              <div className={`jr-sticker bg-${e.color === "pink" && e.n === "04" ? "hotpink" : e.color}`}><JourneyArt i={i} /></div>
               <div className="jr-text">
                 <div className="jr-num"><b>{e.n}</b><span>{e.step}</span></div>
                 <h3>{e.title}</h3>

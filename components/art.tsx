@@ -257,3 +257,47 @@ export function ExpertiseArt({ i }: { i: number }) {
     </svg>
   );
 }
+
+/* ---------- roadmap stop illustrations ---------- */
+export function JourneyArt({ i }: { i: number }) {
+  const C = "#fffbf5";
+  return (
+    <svg viewBox="0 0 220 150" width="100%" height="100%" fill="none" {...S} aria-hidden>
+      {i === 0 && (/* college building */ <g>
+        <path d="M22 54L110 16l88 38" fill={C} /><path d="M22 54h176" />
+        <rect x="34" y="54" width="152" height="74" fill={C} />
+        <rect x="96" y="92" width="28" height="36" fill="var(--pink)" />
+        {[46, 70, 136, 160].map((x) => <rect key={x} x={x} y="68" width="16" height="22" rx="8" fill="var(--blue)" />)}
+        {[46, 70, 136, 160].map((x) => <path key={x} d={`M${x + 8} 96v26`} />)}
+        <rect x="18" y="128" width="184" height="12" rx="4" fill="var(--lime)" />
+        <path d="M110 16V4" /><path d="M110 6h20l-6 7 6 7h-20z" fill="var(--pink)" />
+      </g>)}
+      {i === 1 && (/* open-source: fork + merged PR */ <g>
+        <path d="M60 32v34c0 16 14 18 30 18h22" /><path d="M150 32v30" />
+        <circle cx="60" cy="24" r="12" fill="var(--lime)" /><circle cx="150" cy="24" r="12" fill={C} />
+        <circle cx="150" cy="84" r="14" fill="var(--pink)" />
+        <path d="M143 84l5 6 10-12" stroke="#0f0f0f" strokeWidth="4" />
+        <rect x="34" y="106" width="152" height="32" rx="10" fill={C} />
+        <path d="M48 122h22M80 122h40" />
+        <rect x="128" y="112" width="48" height="20" rx="8" fill="var(--lime)" />
+        <text x="152" y="127" textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontWeight="700" fontSize="12" fill="#0f0f0f" stroke="none">PR</text>
+      </g>)}
+      {i === 2 && (/* event management */ <g>
+        <path d="M30 20h160l-12 20 12 20H30z" fill="var(--pink)" />
+        <path d="M46 34h92M46 46h58" stroke="#0f0f0f" strokeWidth="4" />
+        <path d="M30 20v110" />
+        <rect x="104" y="74" width="86" height="56" rx="10" fill={C} />
+        <path d="M104 92h86M124 68v14M170 68v14" />
+        {[0, 1, 2].map((k) => <rect key={k} x={116 + k * 24} y={102} width="16" height="14" rx="4" fill={["var(--lime)", "var(--blue)", "var(--pink)"][k]} />)}
+        <circle cx="62" cy="96" r="13" fill="var(--lime)" /><path d="M44 130c2-14 8-20 18-20s16 6 18 20" fill="var(--lime)" />
+      </g>)}
+      {i === 3 && (/* campus dev community */ <g>
+        <rect x="26" y="18" width="168" height="84" rx="12" fill={C} />
+        <path d="M26 40h168" /><circle cx="42" cy="29" r="4" fill="var(--pink)" stroke="none" /><circle cx="56" cy="29" r="4" fill="var(--lime)" stroke="none" />
+        <path d="M88 56l-16 16 16 16M132 56l16 16-16 16M112 52l-14 40" strokeWidth="5" />
+        <path d="M26 112h168" strokeWidth="0" />
+        {[58, 110, 162].map((x, k) => <g key={x}><circle cx={x} cy="118" r="11" fill={["var(--lime)", "var(--pink)", "var(--blue)"][k]} /><path d={`M${x - 16} 142c1-11 7-16 16-16s15 5 16 16`} fill={["var(--lime)", "var(--pink)", "var(--blue)"][k]} /></g>)}
+      </g>)}
+    </svg>
+  );
+}
