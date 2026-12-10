@@ -233,7 +233,7 @@ export const otherProjects = [
 
 export const experience = [
   { n: "01", when: "AUG 2026–NOW", title: "Executive – Flutter / GDGC PCCoE", text: "Part-time Flutter Executive at GDGC PCCoE since August 2026. Contributing to coding initiatives and technical events with the Flutter team, while supporting event management and the campus developer community." },
-  { n: "02", when: "JUL 2026–NOW", title: "Affiliate – Event Management / IRC", text: "Part-time Affiliate in the International Relations Cell at PCCoE since July 2026. Helping plan and coordinate events and international outreach, with a focus on teamwork, communication and practical event management." },
+  { n: "02", when: "JUL 2026–NOW", title: "Event Management Affiliate, IR Cell", text: "Part-time Affiliate in the International Relations Cell at PCCoE since July 2026. Helping plan and coordinate events and international outreach, with a focus on teamwork, communication and practical event management." },
   { n: "03", when: "APR 2026–NOW", title: "Open Source Contributor / GSSoC 2026", text: "Contributing to GirlScript Summer of Code 2026 since April 2026. Learning through open-source collaboration and hands-on development, alongside building AI products and strengthening my programming fundamentals." },
 ];
 
@@ -281,7 +281,7 @@ export const toolkit = [
 export const expertise = [
   { n: "01", step: "2025 — START", title: "PCCoE, Pune", text: "Began B.Tech in Computer Science (AI & ML) at Pimpri Chinchwad College of Engineering, and started building projects from the first year.", tags: "DSA · Python · AI & ML fundamentals", color: "pink", art: 0 },
   { n: "02", step: "APR 2026", title: "GSSoC 2026 contributor", text: "Selected as an open-source contributor for GirlScript Summer of Code 2026, from more than 35,000 applicants.", tags: "Open source · Git & GitHub · Code review", color: "lime", art: 2 },
-  { n: "03", step: "JUL 2026", title: "Event Management Executive, IR Cell", text: "Joined the PCCoE International Relations Cell, planning and running campus events and international outreach.", tags: "Event management · Outreach · Teamwork", color: "blue", art: 3 },
+  { n: "03", step: "JUL 2026", title: "Event Management Affiliate, IR Cell", text: "Joined the PCCoE International Relations Cell, planning and running campus events and international outreach.", tags: "Event management · Outreach · Teamwork", color: "blue", art: 3 },
   { n: "04", step: "AUG 2026", title: "Flutter Executive, GDGC PCCoE", text: "Flutter Executive at the Google Developer Groups on Campus chapter, leading Flutter sessions and technical events for the developer community.", tags: "Flutter · Dart · Workshops", color: "pink", art: 1 },
 ];
 
