@@ -116,7 +116,7 @@ h1, h2, h3, p { margin: 0; }
 .idcard small { font-size: 11px; opacity: 0.6; letter-spacing: 0.04em; }
 
 /* ---------- bottom nav ---------- */
-.dock { box-shadow: 0 0 0 2px rgba(255,251,245,.3), 0 10px 30px rgba(0,0,0,.25);
+.dock {
   position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 50;
   display: flex; gap: 4px; align-items: center; background: var(--ink); border-radius: 18px;
   padding: 6px; box-shadow: 4px 4px 0 var(--pink); font-family: var(--mono);
@@ -387,7 +387,7 @@ h1, h2, h3, p { margin: 0; }
 
 .nf { min-height: 70vh; display: grid; place-items: center; text-align: center; }
 .nf .h1 { font-size: clamp(110px, 22vw, 280px); }
-.foot-space { height: 40px; }
+.foot-space { height: 104px; }
 
 @media (max-width: 900px) {
   .hero-grid, .faq-grid, .cta, .contact-grid, .story { grid-template-columns: 1fr; }
@@ -624,7 +624,7 @@ button.pcard.purple { color: var(--cream); }
 .crow .ca { width: 34px; height: 34px; flex: none; border-radius: 99px; background: var(--ink); color: var(--cream); display: grid; place-items: center; font-size: 15px; transition: transform .3s; }
 .crow:hover .ca { transform: rotate(45deg) scale(1.08); }
 .cta-s1 { animation: floaty 5s ease-in-out infinite; } .cta-s2 { animation: spin-slow 12s linear infinite; } .cta-s3 { animation: drift 7s ease-in-out infinite; }
-.marq { background: var(--ink); overflow: hidden; padding-bottom: 86px; }
+.marq { background: var(--ink); overflow: hidden; }
 .marq > div { display: flex; width: max-content; animation: marquee 26s linear infinite; }
 .marq span { font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: .14em; padding: 18px 0; white-space: nowrap; color: var(--lime); }
 @media (max-width: 900px) {

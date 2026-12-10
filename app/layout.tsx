@@ -13,8 +13,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Header />
         <main>{children}</main>
-        <div className="foot-space" />
         <FootMarquee />
+        <div className="foot-space" />
         <Dock />
       </body>
     </html>
