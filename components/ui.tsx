@@ -178,6 +178,15 @@ export function Faq() {
 }
 
 /* ---------- contact CTA ---------- */
+export function FootMarquee() {
+  const line = "LET’S BUILD SOMETHING ✳ AI / ML ✳ FLUTTER ✳ OPEN SOURCE ✳ FULL-STACK ✳ PUNE, INDIA ✳";
+  return (
+    <div className="marq" aria-hidden>
+      <div>{Array.from({ length: 2 }).map((_, i) => <span key={i}>{line}&nbsp;</span>)}</div>
+    </div>
+  );
+}
+
 export function Cta() {
   const rows: [string, string, string, string, string][] = [
     ["EMAIL", EMAIL, `mailto:${EMAIL}`, "var(--lime)", "mail"],
@@ -214,11 +223,6 @@ export function Cta() {
                 </a>
               ))}
             </div>
-          </div>
-          <div className="marq" aria-hidden>
-            <div>{Array.from({ length: 2 }).map((_, i) => (
-              <span key={i}>LET’S BUILD SOMETHING ✳ AI / ML ✳ FLUTTER ✳ OPEN SOURCE ✳ FULL-STACK ✳ PUNE, INDIA ✳&nbsp;</span>
-            ))}</div>
           </div>
         </div>
       </div>

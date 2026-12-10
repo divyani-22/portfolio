@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Header, Dock } from "@/components/ui";
+import { Header, Dock, FootMarquee } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Divyani Papalkar — AI/ML & Flutter Developer",
@@ -14,6 +14,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main>{children}</main>
         <div className="foot-space" />
+        <FootMarquee />
         <Dock />
       </body>
     </html>
