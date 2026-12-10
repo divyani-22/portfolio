@@ -117,34 +117,8 @@ export const projects: Project[] = [
     github: GITHUB,
   },
   {
-    slug: "cryptpilot",
-    n: "04",
-    title: "CryptPilot",
-    kind: "Wallet risk · Backend & AI",
-    summary: "AI wallet risk checks, voice input, payments and on-chain attestations. Hacker House Goa 2026 finalist.",
-    chips: ["Graph risk queries", "EAS attestations"],
-    year: "2026",
-    headline: ["Know the wallet", "before you trust it."],
-    type: "Hackathon project",
-    services: "Backend & AI",
-    stats: [["247", "builders selected"], ["10,000+", "applicants"], ["~2.5%", "selection rate"]],
-    challenge:
-      "Sending crypto to an unknown wallet is risky. CryptPilot is an AI × crypto web app that checks how risky a wallet is before you act.",
-    approach: [
-      ["01 / Problem & stack", "TigerGraph powers the risk checks, with EAS for attestations and Dodo Payments and Cake Wallet for payments."],
-      ["02 / Core solution", "Voice input, a risk score for the wallet, and the result recorded as an EAS attestation."],
-      ["03 / My part", "Contributor on Team DoubleStack. I owned the backend live-run work: real-data integration and deployment, wrote the TigerGraph queries behind the risk checks and ran live API tests."],
-    ],
-    result: "Finalist at Hacker House Goa 2026, one of 247 builders selected from 10,000+ for the residency.",
-    stack: "TigerGraph, EAS, Dodo Payments, Cake Wallet",
-    note: "Getting real data flowing through the backend live was the hard part, and the part I owned.",
-    identity: "CRYPTPILOT",
-    typeLabel: "Backend · Crypto",
-    github: GITHUB,
-  },
-  {
     slug: "kisan-sathi",
-    n: "05",
+    n: "04",
     title: "Kisan Sathi",
     kind: "Agritech · AI/ML",
     summary: "A farmer’s assistant that detects leaf diseases from a photo, advises on fertilizer and answers by voice.",
@@ -170,7 +144,7 @@ export const projects: Project[] = [
   },
   {
     slug: "matrusetu",
-    n: "06",
+    n: "05",
     title: "MatruSetu",
     kind: "Healthcare · Full-stack web",
     summary: "A doctor’s portal for OB-GYN clinics to track pregnancies week by week and keep patients in follow-up.",
@@ -196,7 +170,7 @@ export const projects: Project[] = [
   },
   {
     slug: "samarth",
-    n: "07",
+    n: "06",
     title: "Samarth",
     kind: "Fintech · AI assistant",
     summary: "An AI assistant that matches people to 27 verified government financial schemes, in three languages.",
@@ -223,6 +197,7 @@ export const projects: Project[] = [
 ];
 
 export const otherProjects = [
+  { title: "CryptPilot", text: "An AI \u00d7 crypto app that scores how risky a wallet is before you send funds \u2014 TigerGraph risk queries, voice input and EAS attestations. Hacker House Goa 2026 finalist (247 builders from 10,000+). I owned the backend live-run work.", tags: ["TigerGraph", "EAS"], link: GITHUB },
   { title: "Fake News Detector", text: "Classifies Indian news headlines as real or fake with 94.9% accuracy, trained on 56,714 IFND headlines using TF-IDF and Logistic Regression, deployed with Flask.", tags: ["TF-IDF", "Flask"], link: GITHUB },
   { title: "Interactive Area Lab", text: "A virtual maths lab visualising area between curves with the Desmos API, dynamic graphing and step-by-step solutions.", tags: ["Desmos API"], link: GITHUB },
   { title: "Tech4Food", text: "An EfficientNet-B0 freshness model plus OCR scanning of food labels for allergens.", tags: ["EfficientNet", "OCR"], link: "https://github.com/divyani-22/food" },
