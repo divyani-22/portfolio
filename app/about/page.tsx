@@ -8,7 +8,7 @@ import { experience, toolkit, achievements, certifications, GITHUB, LINKEDIN, EM
 export const metadata = { title: "About Divyani Papalkar — AI/ML & Flutter Developer" };
 
 export default function About() {
-  const hasHero = fs.existsSync(path.join(process.cwd(), "public/images/hero.jpg"));
+  const hasHero = fs.existsSync(path.join(process.cwd(), "public/images/hero.png"));
   return (
     <>
       <section className="page-head"><div className="wrap hero-grid">
@@ -25,7 +25,7 @@ export default function About() {
         <div className="arch-wrap about-art">
           <div className="arch-bg" /><div className="arch-pink" />
           <Torn fill="#fff" cls="f-torn" style={{ position: "absolute", left: "-6%", top: "34%", zIndex: 1, opacity: 0.9 }} />
-          <div className="arch-main">{hasHero ? <img className="slot" src="/images/hero.jpg" alt="Divyani Papalkar" /> : <Avatar />}</div>
+          <div className="arch-main">{hasHero ? <img className="slot" src="/images/hero.png" alt="Divyani Papalkar" /> : <Avatar />}</div>
           <Loop cls="f-loop" style={{ position: "absolute", left: "-8%", top: "38%", zIndex: 4 }} />
           <Ticks cls="f-ticks" style={{ position: "absolute", left: "42%", top: "-4%", zIndex: 3 }} />
           <Swoosh cls="f-swoosh" style={{ position: "absolute", right: "-14%", bottom: "8%", width: "75%", zIndex: 4 }} />
