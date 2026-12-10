@@ -206,9 +206,9 @@ export function Cta() {
 
 /* ---------- project folder stack (sticky) ---------- */
 const tabColors = ["var(--soft)", "var(--blue)", "var(--lime)", "var(--soft)", "var(--blue)", "var(--lime)", "var(--soft)"];
-export function ProjectArt({ i, title, src }: { i: number; title: string; src?: string }) {
+export function ProjectArt({ i, title, slug, src }: { i: number; title: string; slug?: string; src?: string }) {
   if (src) return <Slot src={src} label={title} />;
-  return <ProjectMock i={i} />;
+  return <ProjectMock i={i} slug={slug} title={title} />;
 }
 export function FolderStack({ limit }: { limit?: number }) {
   const list = projects.slice(0, limit ?? projects.length);
@@ -236,7 +236,7 @@ export function FolderStack({ limit }: { limit?: number }) {
                 <div className="chips">{p.chips.map((c, j) => <span key={c} className={`chip${j ? " lime" : ""}`}>{c}</span>)}</div>
                 <div><Btn href={`/case-study/${p.slug}`} dark>View project</Btn></div>
               </div>
-              <div className="fimg"><span className="art">✳ {p.title.toUpperCase()}</span><ProjectArt i={i} title={p.title} /></div>
+              <div className="fimg"><span className="art">✳ {p.title.toUpperCase()}</span><ProjectArt i={i} title={p.title} slug={p.slug} /></div>
             </div>
           </div>
         </div>

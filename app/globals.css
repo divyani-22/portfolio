@@ -572,3 +572,26 @@ button.pcard.purple { color: var(--cream); }
 .cover.shot:hover svg { transform: scale(1.06) rotate(-1.5deg); }
 .kpi { transition: transform .35s cubic-bezier(.2,.7,.2,1); }
 .kpi:hover { transform: translateY(-5px); }
+
+/* ===== real screenshots in frames ===== */
+.mock.shots { position: relative; display: block; overflow: hidden; }
+.mock.shots .win, .mock.shots .fone { position: absolute; margin: 0; border: 3px solid var(--ink); background: var(--cream);
+  overflow: hidden; box-shadow: 7px 8px 0 var(--ink); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.mock.shots img { display: block; width: 100%; height: auto; }
+/* browser window */
+.mock.shots .win { border-radius: 14px; }
+.mock.shots .win .bar { display: flex; align-items: center; gap: 7px; height: 26px; padding: 0 11px; border-bottom: 3px solid var(--ink); background: var(--cream); }
+.mock.shots .win .bar i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--ink); }
+.mock.shots .win .bar i:nth-child(1) { background: var(--pink); }
+.mock.shots .win .bar i:nth-child(2) { background: var(--lime); }
+.mock.shots .win .bar i:nth-child(3) { background: var(--blue); }
+.mock.shots .win.front { left: 5%; top: 16%; width: 74%; transform: rotate(-1.4deg); z-index: 2; }
+.mock.shots .win.back  { right: 4%; top: 5%; width: 52%; transform: rotate(3deg); opacity: .96; }
+/* phone */
+.mock.shots .fone { border-radius: 26px; padding-top: 16px; }
+.mock.shots .fone .notch { position: absolute; left: 50%; top: 5px; transform: translateX(-50%); width: 34%; height: 7px; border-radius: 99px; background: var(--ink); }
+.mock.shots .fone.front { left: 16%; top: 9%; width: 30%; transform: rotate(-4deg); z-index: 2; }
+.mock.shots .fone.back  { right: 16%; top: 15%; width: 30%; transform: rotate(5deg); }
+.fcard:hover .mock.shots .win.front, .fcard:hover .mock.shots .fone.front { transform: rotate(0deg) scale(1.03); }
+.fcard:hover .mock.shots .win.back,  .fcard:hover .mock.shots .fone.back  { transform: rotate(5deg) translateY(-6px); }
+@media (max-width: 900px) { .mock.shots .win.front { width: 80%; } }

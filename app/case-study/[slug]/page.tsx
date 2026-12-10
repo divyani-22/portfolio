@@ -32,7 +32,7 @@ export default function Detail({ params }: { params: { slug: string } }) {
           <div><small>TYPE</small><strong>{p.type}</strong></div>
           <div><small>YEAR</small><strong>{p.year}</strong></div>
         </div>
-        <div className="cover"><ProjectMock i={idx} /></div>
+        <div className="cover"><ProjectMock i={idx} slug={p.slug} title={p.title} /></div>
         <Stagger className="kpis">{p.stats.map(([a, b]) => (<div className="kpi" key={b}><strong>{a}</strong>{b}</div>))}</Stagger>
         <p className="mono" style={{ fontSize: 11, marginBottom: 8 }}>FIND ME ONLINE</p>
         <Social />

@@ -182,7 +182,43 @@ const palette = [
   { bg: "var(--soft)", a: "var(--blue)", b: "var(--lime)" },
 ];
 
-export function ProjectMock({ i }: { i: number }) {
+/* real screenshots, framed in a browser window or a phone */
+export const shots: Record<string, { kind: "desktop" | "phone"; a: string; b?: string }> = {
+  pulseforge: { kind: "desktop", a: "/images/projects/pulseforge-1.webp", b: "/images/projects/pulseforge-2.webp" },
+  greenyuva:  { kind: "phone",   a: "/images/projects/greenyuva-1.webp",  b: "/images/projects/greenyuva-2.webp" },
+  samarth:    { kind: "desktop", a: "/images/projects/samarth-1.webp",    b: "/images/projects/samarth-2.webp" },
+};
+
+export function ShotMock({ slug, title, bg }: { slug: string; title: string; bg: string }) {
+  const s = shots[slug];
+  if (!s) return null;
+  const Win = ({ src, cls }: { src: string; cls: string }) => (
+    <figure className={`win ${cls}`}>
+      <span className="bar"><i /><i /><i /></span>
+      <img src={src} alt={`${title} screenshot`} loading="lazy" />
+    </figure>
+  );
+  const Fone = ({ src, cls }: { src: string; cls: string }) => (
+    <figure className={`fone ${cls}`}><span className="notch" /><img src={src} alt={`${title} screen`} loading="lazy" /></figure>
+  );
+  return (
+    <div className="mock shots" style={{ background: bg }}>
+      {s.kind === "desktop" ? (
+        <>{s.b && <Win src={s.b} cls="back" />}<Win src={s.a} cls="front" /></>
+      ) : (
+        <>{s.b && <Fone src={s.b} cls="back" />}<Fone src={s.a} cls="front" /></>
+      )}
+    </div>
+  );
+}
+
+export function ProjectMock({ i, slug, title }: { i: number; slug?: string; title?: string }) {
+  const p0 = palette[i % 7];
+  if (slug && shots[slug]) return <ShotMock slug={slug} title={title || ""} bg={p0.bg} />;
+  return <ProjectDrawn i={i} />;
+}
+
+function ProjectDrawn({ i }: { i: number }) {
   const p = palette[i % 7];
   return (
     <div className="mock" style={{ background: p.bg }}>
