@@ -77,7 +77,7 @@ export default function Home() {
             <p>From first-year student to open-source contributor and campus community roles — each step added a new way to build and ship.</p>
           </div>
           <Journey items={expertise} />
-          <div className="center" style={{ marginTop: 50 }}><Btn href="/contact">Let's work together</Btn></div>
+          <div className="center" style={{ marginTop: 50 }}><Btn href="#contact">Let's work together</Btn></div>
         </div>
       </section>
 

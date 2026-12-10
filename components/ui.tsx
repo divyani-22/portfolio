@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, ReactNode } from "react";
 import { person, faqs, EMAIL, GITHUB, LINKEDIN, projects, nextSteps } from "@/data/content";
-import { ProjectMock } from "./art";
+import { ProjectMock, Burst4, Spark4, StarPlus } from "./art";
 
 /* ---------- small svgs ---------- */
 export const Burst = ({ size = 70, fill = "var(--lime)", style }: { size?: number; fill?: string; style?: React.CSSProperties }) => (
@@ -50,7 +50,6 @@ export function Dock() {
       {items.map(([h, l, k]) => (
         <Link key={h} href={h} className={on(h) ? "on" : ""}><NavIcon k={k} />{l}</Link>
       ))}
-      <Link href="/contact" className="say"><span className="lbl">Say hello</span><b><span>→</span></b></Link>
     </nav>
   );
 }
@@ -156,7 +155,7 @@ export function Faq() {
             <div className="h"><i>☺</i>THE HUMAN SIDE</div>
             <h3>More on your mind?</h3>
             <p>Every good project starts with a conversation. Tell me what you’re thinking.</p>
-            <Btn href="/contact" dark>Let's talk</Btn>
+            <Btn href="#contact" dark>Let's talk</Btn>
           </div>
         </div>
         <div className="panelwrap">
@@ -180,23 +179,46 @@ export function Faq() {
 
 /* ---------- contact CTA ---------- */
 export function Cta() {
+  const rows: [string, string, string, string, string][] = [
+    ["EMAIL", EMAIL, `mailto:${EMAIL}`, "var(--lime)", "mail"],
+    ["LINKEDIN", "divyani-papalkar", LINKEDIN, "var(--blue)", "net"],
+    ["GITHUB", "divyani-22", GITHUB, "var(--soft)", "branch"],
+  ];
+  const Icon = ({ k }: { k: string }) => (
+    <svg viewBox="0 0 40 40" width="22" height="22" fill="none" stroke="#0f0f0f" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      {k === "mail" && <><rect x="4" y="9" width="32" height="22" rx="4" /><path d="M5 12l15 11 15-11" /></>}
+      {k === "net" && <><circle cx="10" cy="12" r="5" /><circle cx="30" cy="20" r="5" /><circle cx="12" cy="30" r="5" /><path d="M15 14l10 4M14 26l12-4" /></>}
+      {k === "branch" && <><circle cx="12" cy="9" r="5" /><circle cx="12" cy="31" r="5" /><circle cx="29" cy="14" r="5" /><path d="M12 14v12M29 19c0 7-17 3-17 7" /></>}
+    </svg>
+  );
   return (
-    <section className="sec" style={{ paddingTop: 20 }}>
+    <section className="sec" id="contact" style={{ paddingTop: 20 }}>
       <div className="wrap">
         <div className="cta">
-          <div>
-            <span className="tag"><i>✳</i>OPEN TO COLLABORATE</span>
-            <h2 className="h2">Let’s make <span className="hl pink">it matter.</span></h2>
-            <p className="l">Have a problem worth solving? Let’s build an AI product, useful app or open-source contribution together.</p>
-            <Btn href="/contact" onDark>Start a project</Btn>
+          <Burst4 cls="cta-s1" size={74} fill="var(--lime)" style={{ position: "absolute", right: "6%", top: 28 }} />
+          <Spark4 cls="cta-s2" size={34} fill="var(--pink)" style={{ position: "absolute", left: "46%", top: 22 }} />
+          <StarPlus cls="cta-s3" size={56} fill="var(--pink)" style={{ position: "absolute", right: "2%", bottom: 110 }} />
+          <div className="cta-top">
+            <div>
+              <span className="tag"><i>✳</i>OPEN TO COLLABORATE</span>
+              <h2 className="h2">Let’s make <span className="hl pink">it matter.</span></h2>
+              <p className="l">Have a problem worth solving? Let’s build an AI product, a useful app or an open-source contribution together.</p>
+              <span className="avail"><i />Available for internships &amp; collaborations · Pune, India</span>
+            </div>
+            <div className="cta-links">
+              {rows.map(([label, value, href, color, icon]) => (
+                <a key={label} className="crow" href={href} target={href.startsWith("mailto") ? undefined : "_blank"} rel="noreferrer">
+                  <span className="ci" style={{ background: color }}><Icon k={icon} /></span>
+                  <span className="ct"><small>{label}</small><b>{value}</b></span>
+                  <span className="ca">↗</span>
+                </a>
+              ))}
+            </div>
           </div>
-          <div className="idea">
-            <div className="t"><span>OPEN TO COLLABORATE</span><span>NO. 001</span></div>
-            <div className="sun">☀</div>
-            <h3>Your next big idea.</h3>
-            <p>Share your problem, your idea and what you’d like to build.</p>
-            <Btn href="/contact" dark>Tell me about it</Btn>
-            <div className="f"><span>PUNE · OPEN TO COLLABORATE</span><span>✦</span></div>
+          <div className="marq" aria-hidden>
+            <div>{Array.from({ length: 2 }).map((_, i) => (
+              <span key={i}>LET’S BUILD SOMETHING ✳ AI / ML ✳ FLUTTER ✳ OPEN SOURCE ✳ FULL-STACK ✳ PUNE, INDIA ✳&nbsp;</span>
+            ))}</div>
           </div>
         </div>
       </div>
@@ -204,12 +226,13 @@ export function Cta() {
   );
 }
 
-/* ---------- project folder stack (sticky) ---------- */
-const tabColors = ["var(--soft)", "var(--blue)", "var(--lime)", "var(--soft)", "var(--blue)", "var(--lime)", "var(--soft)"];
 export function ProjectArt({ i, title, slug, src }: { i: number; title: string; slug?: string; src?: string }) {
   if (src) return <Slot src={src} label={title} />;
   return <ProjectMock i={i} slug={slug} title={title} />;
 }
+
+const tabColors = ["var(--soft)", "var(--blue)", "var(--lime)", "var(--soft)", "var(--blue)", "var(--lime)", "var(--soft)"];
+
 export function FolderStack({ limit }: { limit?: number }) {
   const list = projects.slice(0, limit ?? projects.length);
   const step = list.length > 1 ? Math.min(15, 80 / (list.length - 1)) : 0;
