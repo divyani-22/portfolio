@@ -256,16 +256,16 @@ export const principles = [
 export const toolkit = [
   ["Languages", "Python · C++ · JavaScript · TypeScript · Dart"],
   ["AI / ML", "Scikit-Learn · TF-IDF · Logistic Regression · EfficientNet"],
-  ["Deep learning", "PyTorch · TensorFlow · ResNet18 · MediaPipe · OpenCV"],
+  ["Deep learning", "PyTorch · ResNet18 · MediaPipe"],
   ["LLMs & APIs", "Gemini · Prompt engineering · NLP · RAG basics"],
   ["Mobile", "Flutter · Dart · FlutterFlow · Firebase"],
   ["Front-end", "React · Next.js · Tailwind CSS · HTML · CSS"],
   ["Back-end", "Flask · FastAPI · Node.js · REST APIs"],
   ["Data", "Pandas · NumPy · Matplotlib · Streamlit"],
-  ["Databases", "Firebase · Supabase · SQLite · MongoDB"],
+  ["Databases", "Firebase · Supabase"],
   ["Ship & deploy", "Git · GitHub · Vercel · Render · Netlify"],
-  ["Foundations", "DSA · OOP · DBMS · Operating systems"],
-  ["Ways of working", "Hackathons · Open source · Agile teams"],
+  ["Foundations", "DSA · OOP"],
+  ["Ways of working", "Hackathons · Open source"],
 ];
 
 export const expertise = [
