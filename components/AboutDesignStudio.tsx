@@ -134,7 +134,7 @@ export default function AboutDesignStudio(props: any) {
     const size = mix(finalSize * 0.7, finalSize, sizeProgress)
     const weight = mix(400, 850, weightProgress)
     const tracking = mix(-0.015, -0.06, weightProgress)
-    const lineHeight = mix(1.23, 1.08, sizeProgress)
+    const lineHeight = mix(1.34, 1.3, sizeProgress)
     const stage =
         progress < 0.34
             ? "Canvas"
@@ -225,7 +225,7 @@ export default function AboutDesignStudio(props: any) {
             </svg>
             <span
                 style={{
-                    font: "700 10px/1 Inter,sans-serif",
+                    font: "700 10px/1 'Inter Variable',Inter,sans-serif",
                     color: ink,
                     background: color,
                     border: "1px solid " + ink,
@@ -314,7 +314,7 @@ export default function AboutDesignStudio(props: any) {
                 width: "100%",
                 height: "auto",
                 position: "relative",
-                fontFamily: "Inter,sans-serif",
+                fontFamily: "'Inter Variable',Inter,sans-serif",
                 color: ink,
                 containerType: "inline-size",
                 "--milo-ink": ink,
@@ -774,7 +774,7 @@ export default function AboutDesignStudio(props: any) {
                     >
                         <h2
                             style={{
-                                fontFamily: "Inter,sans-serif",
+                                fontFamily: "'Inter Variable',Inter,sans-serif",
                                 fontSize: size,
                                 fontWeight: weight,
                                 letterSpacing: tracking + "em",
@@ -783,7 +783,7 @@ export default function AboutDesignStudio(props: any) {
                                 overflowWrap: "anywhere",
                             }}
                         >
-                            {statement}{" "}
+                            <span style={{ position: "relative", zIndex: 1 }}>{statement}</span>{" "}
                             <span
                                 style={{
                                     color: ink,
@@ -849,7 +849,7 @@ export default function AboutDesignStudio(props: any) {
                         border: 0,
                         background: "transparent",
                         color: ink,
-                        font: "500 12px Inter,sans-serif",
+                        font: "500 12px 'Inter Variable',Inter,sans-serif",
                         textDecoration: "underline",
                         padding: 8,
                         cursor: "pointer",

@@ -221,14 +221,14 @@ export const experience = [
 export const wins = [
   { place: "1st runner-up", name: "Health-a-thon 2026", where: "IIT Bombay × Koita Foundation", text: "₹2,50,000 prize for MatruSetu, built with Team MatruSeva.", href: "/case-study/matrusetu", color: "pink" },
   { place: "1st place", name: "Synapse 1.0", where: "SIT Pune · Finance", text: "Built Vocalyze in an 8-hour hackathon.", href: "/case-study/vocalyze", color: "lime" },
-  { place: "Finalist", name: "Hacker House Goa 2026", where: "AI × crypto residency", text: "One of 247 selected from 10,000+ applicants.", color: "blue" },
+  { place: "Finalist", name: "Hacker House Goa 2026", where: "AI × crypto residency", text: "Built CryptPilot with Team DoubleStack. 247 selected from 10,000+ applicants.", demo: "https://cryptpilot-8nef6cuod-divyani2.vercel.app", color: "blue" },
   { place: "Track winner", name: "Young Researchers Conference (YRC)", where: "AIML Pioneer’s Summit 2026 · Healthcare", text: "Research paper on PulseForge.", href: "/case-study/pulseforge", color: "blue" },
   { place: "Winner", name: "ResearchX", where: "₹6,000 prize", text: "Wrote and presented a research paper on the spot.", color: "pink" },
   { place: "2nd place", name: "Eco Vision", where: "CiESA, PCCoE", text: "Presented GreenYuva, a campus climate-action app.", href: "/case-study/greenyuva", color: "lime" },
 ];
 
 export const achievements = [
-  { title: "Hacker House Goa 2026 — Finalist", text: "247 selected from 10,000+ (~2.5%) for the AI × crypto residency." },
+  { title: "Hacker House Goa 2026 — Finalist", text: "Built CryptPilot, an AI wallet risk checker, with Team DoubleStack. 247 selected from 10,000+ (~2.5%) for the AI × crypto residency." },
   { title: "Health-a-thon 2026 — Maternal & Child Health", text: "IIT Bombay × Koita Foundation (KCDH). Team MatruSeva placed 1st runner-up and won a ₹2,50,000 prize at India’s first Doctor × Technology health hackathon. Built an OB-GYN-facing AI platform for pregnancy tracking, OPD digitisation and continuity of care — in collaboration with an FOGSI-affiliated clinical partner." },
   { title: "Synapse 1.0, SIT Pune — 1st Place (Finance)", text: "Built Vocalyze in an 8-hour hackathon." },
   { title: "Young Researchers Conference (YRC), AIML Pioneer’s Summit 2026 — Healthcare Track Winner", text: "Presented a research paper on PulseForge." },

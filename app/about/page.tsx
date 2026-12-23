@@ -45,6 +45,7 @@ export default function About() {
 
       <section className="sec"><div className="wrap">
         <h2 className="h2">Wins & <span className="hl">milestones.</span></h2>
+        <p className="team-note">The competition wins were all team efforts.</p>
         <Stagger className="tlist">
           {achievements.map((a, i) => (
             <div className="titem" key={a.title}><span className="n">{String(i + 1).padStart(2, "0")}</span><span className="w" /><div><h3>{a.title}</h3><p>{a.text}</p></div></div>

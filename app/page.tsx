@@ -50,7 +50,6 @@ export default function Home() {
             <div className="scrollcue mono"><span>Scroll to see ideas come to life</span></div>
           </Reveal>
           <AboutDesignStudio />
-          <div className="center" style={{ marginTop: 34 }}><Btn href="/about">More about me</Btn></div>
         </div>
       </section>
 
@@ -59,6 +58,7 @@ export default function Home() {
         <div className="wrap">
           <Tag>WINS</Tag>
           <h2 className="h2" style={{ marginTop: 22 }}>Built it. <span className="hl pink">Won with it.</span></h2>
+          <p className="team-note">Every win here was a team effort.</p>
           <Stagger className="wins">
             {wins.map((w) => (
               <article className={`win-card w-${w.color}`} key={w.name}>
@@ -67,6 +67,7 @@ export default function Home() {
                 <small>{w.where}</small>
                 <p>{w.text}</p>
                 {w.href && <Link className="tlink" href={w.href}>See the project<b>↗</b></Link>}
+                {w.demo && <a className="tlink" href={w.demo} target="_blank" rel="noreferrer">CryptPilot demo<b>↗</b></a>}
               </article>
             ))}
           </Stagger>
