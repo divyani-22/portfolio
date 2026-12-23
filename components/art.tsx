@@ -296,7 +296,7 @@ export function JourneyArt({ i }: { i: number }) {
         <path d="M26 40h168" /><circle cx="42" cy="29" r="4" fill="var(--pink)" stroke="none" /><circle cx="56" cy="29" r="4" fill="var(--lime)" stroke="none" />
         <path d="M88 56l-16 16 16 16M132 56l16 16-16 16M112 52l-14 40" strokeWidth="5" />
         <path d="M26 112h168" strokeWidth="0" />
-        {[58, 110, 162].map((x, k) => <g key={x}><circle cx={x} cy="118" r="11" fill={["var(--lime)", "var(--pink)", "var(--blue)"][k]} /><path d={`M${x - 16} 142c1-11 7-16 16-16s15 5 16 16`} fill={["var(--lime)", "var(--pink)", "var(--blue)"][k]} /></g>)}
+        {[58, 110, 162].map((x, k) => <g key={x}><circle cx={x} cy="118" r="11" fill={["var(--lime)", C, "var(--blue)"][k]} /><path d={`M${x - 16} 142c1-11 7-16 16-16s15 5 16 16`} fill={["var(--lime)", C, "var(--blue)"][k]} /></g>)}
       </g>)}
     </svg>
   );
