@@ -67,7 +67,6 @@ export default function Home() {
                 <small>{w.where}</small>
                 <p>{w.text}</p>
                 {w.href && <Link className="tlink" href={w.href}>See the project<b>↗</b></Link>}
-                {w.demo && <a className="tlink" href={w.demo} target="_blank" rel="noreferrer">CryptPilot demo<b>↗</b></a>}
               </article>
             ))}
           </Stagger>

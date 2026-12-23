@@ -17,7 +17,7 @@ export default function Work() {
       <section className="sec"><div className="wrap">
         <h2 className="h2 sm">More things I’ve <span className="hl pink">built.</span></h2>
         <Stagger className="pgrid three">{otherProjects.map((p) => (
-          <div className="pr" key={p.title}>
+          <div className="pr" key={p.title} id={p.title.toLowerCase().replace(/\s+/g, "-")}>
             <h3 style={{ marginTop: 0 }}>{p.title}</h3>
             <p>{p.text}</p>
             <div className="sp">{p.tags.map((t) => <span key={t} className="chip">{t}</span>)}</div>

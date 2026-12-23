@@ -720,3 +720,4 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
 @media (max-width: 900px) { .titem .w:empty { display: none; } .titem h3 { font-size: 20px; } }
 .team-note { font-size: 20px; font-weight: 600; margin-top: 16px; }
 @media (max-width: 560px) { .team-note { font-size: 17px; } }
+.pgrid.three .pr { scroll-margin-top: 120px; }
