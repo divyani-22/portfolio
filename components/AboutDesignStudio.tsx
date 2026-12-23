@@ -837,58 +837,13 @@ export default function AboutDesignStudio(props: any) {
                             )}
                     </div>
                 </div>
-                <div
-                    style={{
-                        display: "flex",
-                        justifyContent: "center",
-                        alignItems: "center",
-                        gap: 8,
-                        order: 4,
-                        padding: phone ? "11px 12px" : "12px 16px",
-                        font: "500 10px/1.2 'JetBrains Mono',monospace",
-                        background: cream,
-                        borderTop: "1px solid " + ink,
-                        borderRadius: phone ? "0 0 17px 17px" : "0 0 23px 23px",
-                        opacity: 1,
-                    }}
-                >
-                    <span
-                        style={{
-                            width: 7,
-                            height: 7,
-                            borderRadius: 99,
-                            background: progress >= 0.9 ? lime : pink,
-                        }}
-                    />
-                    {progress >= 0.9
-                        ? "COMPOSITION READY"
-                        : "BUILDING COMPOSITION"}
-                    <span
-                        style={{
-                            width: 64,
-                            height: 4,
-                            background: softPink,
-                            borderRadius: 99,
-                            overflow: "hidden",
-                        }}
-                    >
-                        <span
-                            style={{
-                                display: "block",
-                                width: Math.round(progress * 100) + "%",
-                                height: "100%",
-                                background: ink,
-                            }}
-                        />
-                    </span>
-                    {Math.round(progress * 100)}%
-                </div>
             </div>
             {!canvas && motion && (
                 <button
                     type="button"
                     onClick={() => setReplayed((v) => !v)}
                     style={{
+                        minHeight: 44,
                         display: "block",
                         margin: "16px auto 0",
                         border: 0,

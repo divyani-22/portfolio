@@ -642,3 +642,49 @@ button.pcard.purple { color: var(--cream); }
 
 }
 @media (prefers-reduced-motion: reduce) { .marq > div, .cta-s1, .cta-s2, .cta-s3, .avail i { animation: none; } }
+
+/* ===== recruiter pass: links, instant paint, dock room, focus, reduced motion ===== */
+.cta-btns { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.cardlinks { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+.tlink { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--ink);
+  text-decoration: none; border-bottom: 2px solid var(--ink); padding: 4px 2px; transition: color .25s, border-color .25s; }
+.tlink b { font-size: 12px; }
+.tlink:hover { color: var(--pink); border-color: var(--pink); }
+.pgrid.three .cardlinks { margin-top: 14px; }
+.pgrid.three .btn.small { margin-top: 0; }
+
+/* the bottom menu floats, so leave room for it under the last block */
+.cta { margin-bottom: 18px; }
+@media (max-width: 900px) { .cta { padding-bottom: 96px; } }
+
+/* keyboard users */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+  outline: 3px solid var(--purple); outline-offset: 3px; border-radius: 8px;
+}
+.skip { position: absolute; left: 16px; top: -60px; z-index: 100; background: var(--ink); color: var(--cream);
+  padding: 12px 18px; border-radius: 12px; font-weight: 700; text-decoration: none; transition: top .2s; }
+.skip:focus { top: 16px; }
+.dock a { min-height: 44px; }
+
+/* phone: paint the hero at once, no entrance delay */
+@media (max-width: 900px) {
+  .hero .tag, .hero .h1, .hero .rolebox, .hero .kicker, .hero .lede, .hero .btn,
+  .arch-bg, .arch-pink, .arch-main, .nameplate { animation: none !important; }
+  .page-head .tag, .page-head .h1, .page-head .lede, .page-head .btn, .page-head .chip-row { animation: none !important; }
+}
+
+/* system-level reduce motion: stop everything that moves */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important; scroll-behavior: auto !important;
+  }
+  .marq > div { animation: none !important; transform: none !important; }
+  .mock-in, .mock-spark, .f-a, .f-b, .f-c, .f-d, .f-torn, .cta-s1, .cta-s2, .cta-s3, .avail i { animation: none !important; }
+  .rv, .jr-sticker, .jr-num, .jr-text h3, .jr-pop, .jr-skills, .fcard { opacity: 1 !important; transform: none !important; }
+}
+/* comfortable tap height */
+.tlink { min-height: 44px; border-bottom: 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.btn.small { min-height: 44px; }
+.cta .cta-btns { margin-top: 14px; }
+.f-a, .f-b, .cta-s1 { overflow: visible; }

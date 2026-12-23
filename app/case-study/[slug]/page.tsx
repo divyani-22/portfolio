@@ -24,7 +24,10 @@ export default function Detail({ params }: { params: { slug: string } }) {
           <Tag>{p.kind}</Tag>
           <h1 className="h1" style={{ fontSize: "clamp(48px,7vw,100px)" }}>{p.headline[0]}<br />{p.headline[1]}</h1>
           <p className="lede" style={{ marginBottom: 22 }}>{p.summary}</p>
-          <Btn href={p.github}>View GitHub</Btn>
+          <div className="cta-btns">
+            <Btn href={p.github}>View code</Btn>
+            {p.live && <Btn href={p.live} dark>Live demo</Btn>}
+          </div>
         </div>
         <div className="meta4">
           <div><small>PROJECT</small><strong>{p.title}</strong></div>

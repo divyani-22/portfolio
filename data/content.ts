@@ -11,6 +11,9 @@ export const person = {
   city: "Pune",
 };
 
+export const RESUME = "/Divyani-Papalkar-Resume.pdf";
+export const LEETCODE = "https://leetcode.com/u/divyani22/";
+
 export const roles = ["Backend Developer", "Open Source Dev", "ML Engineer", "Flutter Developer"];
 
 export type Project = {
@@ -32,7 +35,7 @@ export type Project = {
   note: string;
   identity: string;
   typeLabel: string;
-  github: string; // TODO: swap each for the exact repo URL
+  github: string;
   live?: string;
 };
 
@@ -42,13 +45,13 @@ export const projects: Project[] = [
     n: "01",
     title: "PulseForge",
     kind: "Health monitoring · AI/ML",
-    summary: "Live wearable vitals, risk detection and doctor–patient dashboards. Track Winner at YRC 2026.",
+    summary: "Live wearable vitals, risk detection and doctor–patient dashboards. Healthcare Track Winner at the Young Researchers Conference (YRC) 2026.",
     chips: ["12 conditions", "3 languages"],
     year: "2026",
     headline: ["Live vitals.", "Earlier signals."],
     type: "Student / hackathon project",
     services: "AI/ML & app development",
-    stats: [["12", "conditions detected"], ["3", "chatbot languages"], ["YRC", "2026 track winner"]],
+    stats: [["12", "conditions detected"], ["3", "chatbot languages"], ["YRC", "2026 healthcare track"]],
     challenge:
       "Doctors need timely signals when a patient’s condition turns risky. PulseForge brings wearable heart rate, blood oxygen and temperature readings into one live monitoring and triage system.",
     approach: [
@@ -57,12 +60,13 @@ export const projects: Project[] = [
       ["03 / Patient support", "A Gemini chatbot answers from the patient’s own vitals in 3 languages, so readings come with plain-language context."],
     ],
     result:
-      "Track Winner at YRC 2026. Presented PulseForge as a research paper, bringing live sensing, machine-learning triage and multilingual patient support into one end-to-end system.",
+      "Healthcare Track Winner at the Young Researchers Conference (YRC) 2026. Presented PulseForge as a research paper, bringing live sensing, machine-learning triage and multilingual patient support into one end-to-end system.",
     stack: "ESP32, React, Flask, Scikit-Learn, Gemini",
     note: "I built the wearable-to-backend pipeline so live readings could support timely triage, not just passive tracking.",
     identity: "PULSEFORGE",
     typeLabel: "IoT · AI/ML",
-    github: GITHUB,
+    github: "https://github.com/divyani-22/PulseForge-site",
+    live: "https://pulseforge-divyani22.vercel.app/",
   },
   {
     slug: "greenyuva",
@@ -89,6 +93,7 @@ export const projects: Project[] = [
     identity: "GREENYUVA",
     typeLabel: "Flutter · Climate",
     github: "https://github.com/divyani-22/GreenYuva",
+    live: "https://greenyuva-e56f6.web.app",
   },
   {
     slug: "vocalyze",
@@ -114,7 +119,7 @@ export const projects: Project[] = [
     note: "Privacy had to be a database rule, not a promise, so anonymity is enforced at the data layer.",
     identity: "VOCALYZE",
     typeLabel: "Web · AI",
-    github: GITHUB,
+    github: "https://github.com/VeerbhadraMahant/sit-hc",
   },
   {
     slug: "kisan-sathi",
@@ -140,7 +145,8 @@ export const projects: Project[] = [
     note: "The goal was one simple screen a farmer can use without reading a manual.",
     identity: "KISAN SATHI",
     typeLabel: "Agritech · ML",
-    github: GITHUB,
+    github: "https://github.com/madhavzanwar/kisan-sathi-app",
+    live: "https://kisan-sathi-app-kappa.vercel.app/",
   },
   {
     slug: "matrusetu",
@@ -161,12 +167,13 @@ export const projects: Project[] = [
       ["02 / Core solution", "Auto-generated ANC schedules (scans, tests, injections) and a follow-up call queue with one-tap WhatsApp and call links."],
       ["03 / Records & privacy", "In-browser OCR turns photographed case papers and PDFs into searchable records, and Supabase row-level security isolates each clinic’s data."],
     ],
-    result: "Part of Team MatruSeva, which won ₹2.5 lakh at Health-a-thon 2026 (IIT Bombay × Koita Foundation).",
+    result: "Built with Team MatruSeva — 1st runner-up and a ₹2,50,000 prize at Health-a-thon 2026 (IIT Bombay × Koita Foundation).",
     stack: "Next.js, TypeScript, Supabase, Tesseract.js, Tailwind CSS",
     note: "Doctors are busy, so every screen is built around the next action: who to call, what to schedule.",
     identity: "MATRUSETU",
     typeLabel: "Healthcare · Web",
-    github: GITHUB,
+    github: "https://github.com/VeerbhadraMahant/Matruseva",
+    live: "https://matruseva.vercel.app",
   },
   {
     slug: "samarth",
@@ -192,16 +199,16 @@ export const projects: Project[] = [
     note: "An answer people can’t verify isn’t helpful, so every eligibility result cites its clause.",
     identity: "SAMARTH",
     typeLabel: "Fintech · AI",
-    github: GITHUB,
+    github: "https://github.com/divyani-22/samarth_hackmatrix",
   },
 ];
 
 export const otherProjects = [
-  { title: "CryptPilot", text: "An AI \u00d7 crypto app that scores how risky a wallet is before you send funds \u2014 TigerGraph risk queries, voice input and EAS attestations. Hacker House Goa 2026 finalist (247 builders from 10,000+). I owned the backend live-run work.", tags: ["TigerGraph", "EAS"], link: GITHUB },
-  { title: "Fake News Detector", text: "Classifies Indian news headlines as real or fake with 94.9% accuracy, trained on 56,714 IFND headlines using TF-IDF and Logistic Regression, deployed with Flask.", tags: ["TF-IDF", "Flask"], link: GITHUB },
-  { title: "Interactive Area Lab", text: "A virtual maths lab visualising area between curves with the Desmos API, dynamic graphing and step-by-step solutions.", tags: ["Desmos API"], link: GITHUB },
-  { title: "VoltCap", text: "EV charging demand forecaster: a Random Forest predicts next-hour load with an 80% confidence interval, and a greedy Earliest-Deadline-First scheduler keeps charging under the transformer cap. Streamlit dashboard.", tags: ["Random Forest", "Streamlit"], link: GITHUB },
-  { title: "ChronoVault", text: "An evidence-vault prototype for women facing online impersonation and deepfakes: hashes media in the browser with SHA-256, keeps a timestamped archive and generates a formal incident report.", tags: ["React", "TypeScript"], link: GITHUB },
+  { title: "CryptPilot", live: "https://cryptpilot-8nef6cuod-divyani2.vercel.app", text: "An AI \u00d7 crypto app that scores how risky a wallet is before you send funds \u2014 TigerGraph risk queries, voice input and EAS attestations. Hacker House Goa 2026 finalist (247 builders from 10,000+). I owned the backend live-run work.", tags: ["TigerGraph", "EAS"] },
+  { title: "Fake News Detector", text: "Classifies Indian news headlines as real or fake with 94.9% accuracy, trained on 56,714 IFND headlines using TF-IDF and Logistic Regression, deployed with Flask.", tags: ["TF-IDF", "Flask"], link: "https://github.com/divyani-22/fake-news-detector", live: "https://fake-news-detector-rqnc.onrender.com" },
+  { title: "Interactive Area Lab", text: "A virtual maths lab visualising area between curves with the Desmos API, dynamic graphing and step-by-step solutions.", tags: ["Desmos API"], link: "https://github.com/divyani-22/interactive-area-lab" },
+  { title: "VoltCap", text: "EV charging demand forecaster: a Random Forest predicts next-hour load with an 80% confidence interval, and a greedy Earliest-Deadline-First scheduler keeps charging under the transformer cap. Streamlit dashboard.", tags: ["Random Forest", "Streamlit"], link: "https://github.com/divyani-22/tech_roulette" },
+  { title: "ChronoVault", text: "An evidence-vault prototype for women facing online impersonation and deepfakes: hashes media in the browser with SHA-256, keeps a timestamped archive and generates a formal incident report.", tags: ["React", "TypeScript"], link: "https://github.com/siyaagrawal475-rgb/code_divas" },
 ];
 
 
@@ -213,9 +220,9 @@ export const experience = [
 
 export const achievements = [
   { title: "Hacker House Goa 2026 — Finalist", text: "247 selected from 10,000+ (~2.5%) for the AI × crypto residency." },
-  { title: "Health-a-thon 2026 — Maternal & Child Health", text: "IIT Bombay × Koita Foundation (KCDH). Team MatruSeva won ₹2.5 lakh at India’s first Doctor × Technology health hackathon. Built an OB-GYN-facing AI platform for pregnancy tracking, OPD digitisation and continuity of care — in collaboration with an FOGSI-affiliated clinical partner." },
+  { title: "Health-a-thon 2026 — Maternal & Child Health", text: "IIT Bombay × Koita Foundation (KCDH). Team MatruSeva placed 1st runner-up and won a ₹2,50,000 prize at India’s first Doctor × Technology health hackathon. Built an OB-GYN-facing AI platform for pregnancy tracking, OPD digitisation and continuity of care — in collaboration with an FOGSI-affiliated clinical partner." },
   { title: "Synapse 1.0, SIT Pune — 1st Place (Finance)", text: "Built Vocalyze in an 8-hour hackathon." },
-  { title: "YRC, AIML Pioneer’s Summit 2026 — Healthcare Track Winner", text: "Presented a research paper on PulseForge." },
+  { title: "Young Researchers Conference (YRC), AIML Pioneer’s Summit 2026 — Healthcare Track Winner", text: "Presented a research paper on PulseForge." },
   { title: "ResearchX — Winner (₹6,000)", text: "Wrote and presented a research paper on the spot." },
   { title: "Eco Vision, CiESA PCCoE — 2nd Place", text: "Presented GreenYuva, a campus climate-action app." },
   { title: "Open Source — GSSoC 2026", text: "Selected from 35,000+ applicants." },
@@ -268,7 +275,7 @@ export const process = [
 
 export const faqs = [
   { q: "What kind of work do you do?", a: "I build AI/ML products, Flutter apps and full-stack web systems, connecting predictive models and REST APIs to practical user-facing apps." },
-  { q: "What are your achievements?", a: "Hacker House Goa 2026 finalist (top 2.5%), Health-a-thon 2026 winner (₹2.5 lakh, IIT Bombay × Koita Foundation), 1st at Synapse 1.0, YRC 2026 healthcare track winner, ResearchX winner and 2nd at Eco Vision." },
+  { q: "What are your achievements?", a: "Hacker House Goa 2026 finalist (top 2.5%), Health-a-thon 2026 1st runner-up (₹2,50,000, IIT Bombay × Koita Foundation), 1st at Synapse 1.0, Young Researchers Conference 2026 healthcare track winner, ResearchX winner and 2nd at Eco Vision." },
   { q: "How can I get in touch?", a: "Email me at " + EMAIL + ", or find me on LinkedIn and GitHub. The contact page also has a short enquiry form." },
   { q: "What are you learning now?", a: "LLM design and RAG, more Flutter and FlutterFlow, and open-source collaboration through GSSoC, alongside DSA practice on LeetCode." },
 ];

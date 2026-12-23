@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, ReactNode } from "react";
-import { person, faqs, EMAIL, GITHUB, LINKEDIN, projects, nextSteps } from "@/data/content";
+import { person, faqs, EMAIL, GITHUB, LINKEDIN, LEETCODE, RESUME, projects, nextSteps } from "@/data/content";
 import { ProjectMock, Burst4, Spark4, StarPlus } from "./art";
 
 /* ---------- small svgs ---------- */
@@ -21,6 +21,7 @@ const I = {
   user: <><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-6 8-6s8 2 8 6z" /></>,
   work: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V4h6v3" /></>,
   play: <path d="M6 4l14 8-14 8z" />,
+  mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></>,
 };
 const NavIcon = ({ k }: { k: keyof typeof I }) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">{I[k]}</svg>
@@ -42,7 +43,7 @@ export function Header() {
 export function Dock() {
   const path = usePathname();
   const items: [string, string, keyof typeof I][] = [
-    ["/", "Home", "home"], ["/about", "About", "user"], ["/case-study", "Work", "work"],
+    ["/", "Home", "home"], ["/about", "About", "user"], ["/case-study", "Work", "work"], ["/#contact", "Contact", "mail"],
   ];
   const on = (h: string) => (h === "/" ? path === "/" : path.startsWith(h));
   return (
@@ -54,9 +55,12 @@ export function Dock() {
   );
 }
 
-export const Btn = ({ href, children, dark, onDark }: { href: string; children: ReactNode; dark?: boolean; onDark?: boolean }) => (
-  <Link href={href} className={`btn${dark ? " inv" : ""}${onDark ? " onDark" : ""}`}>{children}<b>↗</b></Link>
-);
+export const Btn = ({ href, children, dark, onDark, newTab }: { href: string; children: ReactNode; dark?: boolean; onDark?: boolean; newTab?: boolean }) => {
+  const cls = `btn${dark ? " inv" : ""}${onDark ? " onDark" : ""}`;
+  return newTab || /^(https?:|mailto:)/.test(href)
+    ? <a href={href} className={cls} target={newTab || href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">{children}<b>↗</b></a>
+    : <Link href={href} className={cls}>{children}<b>↗</b></Link>;
+};
 export const Tag = ({ children, plain }: { children: ReactNode; plain?: boolean }) =>
   plain ? <span className="tag plain">{children}</span> : <span className="tag"><i>✳</i>{children}</span>;
 
@@ -85,27 +89,30 @@ export function Slot({ src, label, big, bg }: { src?: string; label: string; big
 /* ---------- hero rotating role ---------- */
 export function RoleChip({ roles }: { roles: string[] }) {
   const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [hold, setHold] = useState(false);
   useEffect(() => {
-    if (paused) return;
+    if (hold || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => setI((x) => (x + 1) % roles.length), 2200);
     return () => clearInterval(t);
-  }, [paused, roles.length]);
+  }, [hold, roles.length]);
   return (
-    <div className="rolebox" aria-live="polite">
+    <div className="rolebox" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
       {roles[i]}
-      <span className="tagE">EDIT TYPE</span>
-      <button className="pause" onClick={() => setPaused(!paused)}>{paused ? "▶ Play roles" : "Ⅱ Pause roles"}</button>
     </div>
   );
 }
 
+
 /* ---------- counters ---------- */
 export function Counter({ to, suffix = "", decimals = 0 }: { to: number; suffix?: string; decimals?: number }) {
   const ref = useRef<HTMLElement>(null);
-  const [v, setV] = useState(0);
+  const [v, setV] = useState(to);
   useEffect(() => {
     const el = ref.current; if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) return; // already on screen: keep the real number
+    setV(0);
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return; io.disconnect();
       const t0 = performance.now();
@@ -116,6 +123,7 @@ export function Counter({ to, suffix = "", decimals = 0 }: { to: number; suffix?
   }, [to]);
   return <strong ref={ref as any}>{v.toFixed(decimals)}{suffix}</strong>;
 }
+
 
 /* ---------- "develop × engineer" merge on scroll ---------- */
 export function MergeWords() {
@@ -195,12 +203,14 @@ export function Cta() {
     ["EMAIL", EMAIL, `mailto:${EMAIL}`, "var(--lime)", "mail"],
     ["LINKEDIN", "divyani-papalkar", LINKEDIN, "var(--blue)", "net"],
     ["GITHUB", "divyani-22", GITHUB, "var(--soft)", "branch"],
+    ["LEETCODE", "divyani22", LEETCODE, "var(--lime)", "code"],
   ];
   const Icon = ({ k }: { k: string }) => (
     <svg viewBox="0 0 40 40" width="22" height="22" fill="none" stroke="#0f0f0f" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       {k === "mail" && <><rect x="4" y="9" width="32" height="22" rx="4" /><path d="M5 12l15 11 15-11" /></>}
       {k === "net" && <><circle cx="10" cy="12" r="5" /><circle cx="30" cy="20" r="5" /><circle cx="12" cy="30" r="5" /><path d="M15 14l10 4M14 26l12-4" /></>}
       {k === "branch" && <><circle cx="12" cy="9" r="5" /><circle cx="12" cy="31" r="5" /><circle cx="29" cy="14" r="5" /><path d="M12 14v12M29 19c0 7-17 3-17 7" /></>}
+      {k === "code" && <><path d="M15 12L5 20l10 8M25 12l10 8-10 8" /></>}
     </svg>
   );
   return (
@@ -216,6 +226,7 @@ export function Cta() {
               <h2 className="h2">Let’s make <span className="hl pink">it matter.</span></h2>
               <p className="l">Have a problem worth solving? Let’s build an AI product, a useful app or an open-source contribution together.</p>
               <span className="avail"><i />Available for internships &amp; collaborations · Pune, India</span>
+              <div className="cta-btns"><Btn href={RESUME} newTab>Download resume</Btn></div>
             </div>
             <div className="cta-links">
               {rows.map(([label, value, href, color, icon]) => (
@@ -264,7 +275,11 @@ export function FolderStack({ limit }: { limit?: number }) {
                 <h3>{p.title}</h3>
                 <p>{p.summary}</p>
                 <div className="chips">{p.chips.map((c, j) => <span key={c} className={`chip${j ? " lime" : ""}`}>{c}</span>)}</div>
-                <div><Btn href={`/case-study/${p.slug}`} dark>View project</Btn></div>
+                <div className="cardlinks">
+                  <Btn href={`/case-study/${p.slug}`} dark>View project</Btn>
+                  <a className="tlink" href={p.github} target="_blank" rel="noreferrer">Code<b>↗</b></a>
+                  {p.live && <a className="tlink" href={p.live} target="_blank" rel="noreferrer">Live demo<b>↗</b></a>}
+                </div>
               </div>
               <div className="fimg"><span className="art">✳ {p.title.toUpperCase()}</span><ProjectArt i={i} title={p.title} slug={p.slug} /></div>
             </div>

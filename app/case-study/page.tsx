@@ -21,7 +21,10 @@ export default function Work() {
             <h3 style={{ marginTop: 0 }}>{p.title}</h3>
             <p>{p.text}</p>
             <div className="sp">{p.tags.map((t) => <span key={t} className="chip">{t}</span>)}</div>
-            <a className="btn small" href={p.link} target="_blank" rel="noreferrer">View project<b>↗</b></a>
+            <div className="cardlinks">
+              {p.link && <a className="btn small" href={p.link} target="_blank" rel="noreferrer">Code<b>↗</b></a>}
+              {p.live && <a className="btn small" href={p.live} target="_blank" rel="noreferrer">Live demo<b>↗</b></a>}
+            </div>
           </div>
         ))}</Stagger>
       </div></section>

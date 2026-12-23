@@ -5,7 +5,7 @@ import AboutBand from "@/components/AboutBand";
 import { Avatar, Burst4, StarPlus, Spark4, Ticks, Loop, Swoosh, Torn } from "@/components/art";
 import AboutDesignStudio from "@/components/AboutDesignStudio";
 import { Btn, Tag, Reveal, RoleChip, MergeWords, FolderStack, Cta } from "@/components/ui";
-import { roles, expertise } from "@/data/content";
+import { roles, expertise, RESUME } from "@/data/content";
 
 export default function Home() {
   const hasHero = fs.existsSync(path.join(process.cwd(), "public/images/hero.png"));
@@ -20,7 +20,7 @@ export default function Home() {
             <RoleChip roles={roles} />
             <div className="kicker">CODE THAT SOLVES REAL PROBLEMS.</div>
             <p className="lede" style={{ marginBottom: 26 }}>I build end-to-end AI products, from ML models and REST backends to cross-platform apps that solve real problems.</p>
-            <Btn href="/case-study">Explore my work</Btn>
+            <div className="cta-btns"><Btn href="/case-study">Explore my work</Btn><Btn href={RESUME} newTab dark>Resume</Btn></div>
           </div>
           <div className="arch-wrap">
             <div className="arch-bg" />
