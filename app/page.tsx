@@ -1,11 +1,13 @@
 import fs from "fs";
 import path from "path";
+import Link from "next/link";
+import Stagger from "@/components/Stagger";
 import Journey from "@/components/Journey";
 import AboutBand from "@/components/AboutBand";
 import { Avatar, Burst4, StarPlus, Spark4, Ticks, Loop, Swoosh, Torn } from "@/components/art";
 import AboutDesignStudio from "@/components/AboutDesignStudio";
 import { Btn, Tag, Reveal, RoleChip, MergeWords, FolderStack, Cta } from "@/components/ui";
-import { roles, expertise, RESUME } from "@/data/content";
+import { roles, expertise, wins, RESUME } from "@/data/content";
 
 export default function Home() {
   const hasHero = fs.existsSync(path.join(process.cwd(), "public/images/hero.png"));
@@ -15,7 +17,7 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div>
-            <span className="tag"><span className="dot" />OPEN TO OPPORTUNITIES</span>
+            <span className="tag"><span className="dot" />OPEN TO AI/ML INTERNSHIPS</span>
             <h1 className="h1">Hey,<br />I’m Divyani.</h1>
             <RoleChip roles={roles} />
             <div className="kicker">CODE THAT SOLVES REAL PROBLEMS.</div>
@@ -49,6 +51,25 @@ export default function Home() {
           </Reveal>
           <AboutDesignStudio />
           <div className="center" style={{ marginTop: 34 }}><Btn href="/about">More about me</Btn></div>
+        </div>
+      </section>
+
+      {/* WINS */}
+      <section className="sec" id="wins">
+        <div className="wrap">
+          <Tag>WINS</Tag>
+          <h2 className="h2" style={{ marginTop: 22 }}>Built it. <span className="hl pink">Won with it.</span></h2>
+          <Stagger className="wins">
+            {wins.map((w) => (
+              <article className={`win-card w-${w.color}`} key={w.name}>
+                <span className="win-place">{w.place}</span>
+                <h3>{w.name}</h3>
+                <small>{w.where}</small>
+                <p>{w.text}</p>
+                {w.href && <Link className="tlink" href={w.href}>See the project<b>↗</b></Link>}
+              </article>
+            ))}
+          </Stagger>
         </div>
       </section>
 

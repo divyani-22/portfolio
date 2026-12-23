@@ -186,7 +186,7 @@ const palette = [
 export const shots: Record<string, { kind: "desktop" | "phone"; a: string; b?: string }> = {
   pulseforge:    { kind: "desktop", a: "/images/projects/pulseforge-1.webp",   b: "/images/projects/pulseforge-2.webp" },
   greenyuva:     { kind: "phone",   a: "/images/projects/greenyuva-1.webp",    b: "/images/projects/greenyuva-2.webp" },
-  vocalyze:      { kind: "desktop", a: "/images/projects/vocalyze-1.webp",     b: "/images/projects/vocalyze-2.webp" },
+  vocalyze:      { kind: "desktop", a: "/images/projects/vocalyze-home.webp",     b: "/images/projects/vocalyze-2.webp" },
   "kisan-sathi": { kind: "desktop", a: "/images/projects/kisan-sathi-1.webp",  b: "/images/projects/kisan-sathi-2.webp" },
   matrusetu:     { kind: "desktop", a: "/images/projects/matrusetu-1.webp" },
   samarth:       { kind: "desktop", a: "/images/projects/samarth-1.webp",      b: "/images/projects/samarth-2.webp" },

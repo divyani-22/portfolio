@@ -14,7 +14,7 @@ export const person = {
 export const RESUME = "/Divyani-Papalkar-Resume.pdf";
 export const LEETCODE = "https://leetcode.com/u/divyani22/";
 
-export const roles = ["Backend Developer", "Open Source Dev", "ML Engineer", "Flutter Developer"];
+export const roles = ["AI/ML Intern", "Backend Developer", "Open Source Dev", "ML Engineer", "Flutter Developer"];
 
 export type Project = {
   slug: string;
@@ -218,6 +218,15 @@ export const experience = [
   { n: "03", when: "APR 2026–NOW", title: "Open Source Contributor / GSSoC 2026", text: "Contributing to GirlScript Summer of Code 2026 since April 2026. Learning through open-source collaboration and hands-on development, alongside building AI products and strengthening my programming fundamentals." },
 ];
 
+export const wins = [
+  { place: "1st runner-up", name: "Health-a-thon 2026", where: "IIT Bombay × Koita Foundation", text: "₹2,50,000 prize for MatruSetu, built with Team MatruSeva.", href: "/case-study/matrusetu", color: "pink" },
+  { place: "1st place", name: "Synapse 1.0", where: "SIT Pune · Finance", text: "Built Vocalyze in an 8-hour hackathon.", href: "/case-study/vocalyze", color: "lime" },
+  { place: "Finalist", name: "Hacker House Goa 2026", where: "AI × crypto residency", text: "One of 247 selected from 10,000+ applicants.", color: "blue" },
+  { place: "Track winner", name: "Young Researchers Conference (YRC)", where: "AIML Pioneer’s Summit 2026 · Healthcare", text: "Research paper on PulseForge.", href: "/case-study/pulseforge", color: "blue" },
+  { place: "Winner", name: "ResearchX", where: "₹6,000 prize", text: "Wrote and presented a research paper on the spot.", color: "pink" },
+  { place: "2nd place", name: "Eco Vision", where: "CiESA, PCCoE", text: "Presented GreenYuva, a campus climate-action app.", href: "/case-study/greenyuva", color: "lime" },
+];
+
 export const achievements = [
   { title: "Hacker House Goa 2026 — Finalist", text: "247 selected from 10,000+ (~2.5%) for the AI × crypto residency." },
   { title: "Health-a-thon 2026 — Maternal & Child Health", text: "IIT Bombay × Koita Foundation (KCDH). Team MatruSeva placed 1st runner-up and won a ₹2,50,000 prize at India’s first Doctor × Technology health hackathon. Built an OB-GYN-facing AI platform for pregnancy tracking, OPD digitisation and continuity of care — in collaboration with an FOGSI-affiliated clinical partner." },
@@ -247,7 +256,7 @@ export const principles = [
 export const toolkit = [
   ["Languages", "Python · C++ · JavaScript · TypeScript · Dart"],
   ["AI / ML", "Scikit-Learn · TF-IDF · Logistic Regression · EfficientNet"],
-  ["Deep learning", "TensorFlow · ResNet18 · MediaPipe · OpenCV"],
+  ["Deep learning", "PyTorch · TensorFlow · ResNet18 · MediaPipe · OpenCV"],
   ["LLMs & APIs", "Gemini · Prompt engineering · NLP · RAG basics"],
   ["Mobile", "Flutter · Dart · FlutterFlow · Firebase"],
   ["Front-end", "React · Next.js · Tailwind CSS · HTML · CSS"],
@@ -263,7 +272,7 @@ export const expertise = [
   { n: "01", step: "2025 — START", title: "PCCoE, Pune", text: "Began B.Tech in Computer Science (AI & ML) at Pimpri Chinchwad College of Engineering, and started building projects from the first year.", tags: "DSA · Python · AI & ML fundamentals", color: "pink", art: 0 },
   { n: "02", step: "APR 2026", title: "GSSoC 2026 contributor", text: "Selected as an open-source contributor for GirlScript Summer of Code 2026, from more than 35,000 applicants.", tags: "Open source · Git & GitHub · Code review", color: "lime", art: 2 },
   { n: "03", step: "JUL 2026", title: "Event Management Affiliate, IR Cell", text: "Joined the PCCoE International Relations Cell, planning and running campus events and international outreach.", tags: "Event management · Outreach · Teamwork", color: "blue", art: 3 },
-  { n: "04", step: "AUG 2026", title: "Flutter Executive, GDGC PCCoE", text: "Flutter Executive at the Google Developer Groups on Campus chapter, leading Flutter sessions and technical events for the developer community.", tags: "Flutter · Dart · Workshops", color: "pink", art: 1 },
+  { n: "04", step: "AUG 2026", title: "Flutter Executive, GDGC PCCoE", text: "Flutter Executive at the Google Developer Groups on Campus chapter, contributing to coding initiatives and technical events and supporting event management.", tags: "Flutter · Dart · Tech events", color: "pink", art: 1 },
 ];
 
 export const process = [
